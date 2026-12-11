@@ -1,0 +1,31 @@
+import './App.css'
+import Nav from './componentes/Nav'
+import dona1 from './assets/dona1.png'
+import dona2 from './assets/dona2.png'
+import Productos from './componentes/Productos'
+
+function App() {
+  return (
+    <>
+      <section className="portada">
+        <Nav />
+
+        <div className="contenido">
+          <div className="presentacion">
+            <h1>BELLAS DONAS</h1>
+            <p>Un mundo lleno de dulzura</p>
+            <img className='donas' alt='dona' src={dona1}/>
+            <img className='donas' alt='dona' src={dona2}/>
+          </div>
+        </div>
+      </section>
+
+      <section className="productos">
+        <Productos/>
+
+      </section>
+    </>
+  )
+}
+
+export default App

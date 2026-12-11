@@ -1,0 +1,162 @@
+
+.productos {
+    background: #FDF4E8;
+    min-height: 100vh;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.encabezado span {
+    color: #b87982;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.encabezado h1 {
+    color: #49332e;
+    font-size: clamp(30px, 5vw, 45px);
+    margin: 12px 0;
+}
+
+.encabezado p {
+    color: #927e76;
+    font-size: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 300px));
+    justify-content: center;
+    gap: 30px;
+
+    background-color: rgb(202, 119, 119);
+    padding: 1rem;
+}
+
+.card {
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(90, 55, 45, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(90, 55, 45, 0.14);
+}
+
+.imagen {
+    height: 210px;
+    position: relative;
+    overflow: hidden;
+    background: #f3e5dc;
+}
+
+.imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .imagen img {
+    transform: scale(1.07);
+}
+
+.sinImagen {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 75px;
+}
+
+.etiqueta {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #fffaf5;
+    color: #a66d73;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.contenido {
+    padding: 22px;
+}
+
+.contenido h2 {
+    color: #49332e;
+    font-size: 21px;
+    margin: 0;
+}
+
+.descripcion {
+    color: #46362e;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0 20px;
+}
+
+.detalles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0;
+    border-top: 1px solid #f1e9e4;
+}
+
+.detalles div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detalles span {
+    color: #a18e85;
+    font-size: 11px;
+}
+
+.detalles strong {
+    color: #b87982;
+    font-size: 17px;
+}
+
+.cantidad strong {
+    color: #66534b;
+    font-size: 13px;
+}
+
+.boton {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    margin-top: 10px;
+    background: #aa5360;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.boton:hover {
+    background: #e03255;
+}
+
+@media (max-width: 600px) {
+    .productos {
+        padding: 45px 18px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
