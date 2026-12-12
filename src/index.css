@@ -92,18 +92,23 @@ body {
 
 /* DONA 1 */
 .dona1 {
-  width: clamp(250px, 30vw, 450px);
+  width: clamp(150px, 30vw, 350px);
   top: 100px;
   right: 5%;
 }
 
 /* DONA 2 */
 .dona2 {
-  width: clamp(400px, 30vw, 300px);
+  width: clamp(200px, 30vw, 300px);
   top: 320px;
   right: 40%;
 }
-
+/* DONA 0 */
+.dona0 {
+  width: clamp(250px, 30vw, 300px);
+  top: 300px;
+  right: 75%;
+}
 
 /* BARRA DE NAVEGACION */
 .barra {
@@ -241,14 +246,20 @@ position: fixed;
   }
 
   .dona1 {
-    width: 250px;
-    top: 200px;
+    width: 150px;
+    top: 240px;
     right: 0;
   }
 
   .dona2 {
-    width: 250px;
-    top: 350px;
+    width: 190px;
+    top: 390px;
+    left: 10;
+    right: auto;
+  }
+  .dona0{
+    width: 180px;
+    top: 310px;
     left: 0;
     right: auto;
   }

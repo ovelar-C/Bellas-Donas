@@ -6,7 +6,7 @@ import style from './stylescss/productos.module.css'
 export default function Productos() {
     const [cantidades, setCantidades] = useState({});
 
-    function handlePrice(e,index) {
+    function handlePrice(e, index) {
         setCantidades({
             ...cantidades,
             [index]: Number(e.target.value)
@@ -56,26 +56,41 @@ export default function Productos() {
                                     <select
                                         value={cantidades[index] || 6}
                                         onChange={(e) =>
-                                            handlePrice(e,index)
+                                            handlePrice(e, index)
                                         }
                                     >
-                                    {unidades.map((opcion) => (
-                                        <option key={opcion} value={opcion}>
-                                            {opcion}
-                                        </option>
-                                    ))}
-                                </select>
+                                        {unidades.map((opcion) => (
+                                            <option key={opcion} value={opcion}>
+                                                {opcion}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div>
+                                    {dona.modo && dona.modo.length > 0 && (
+                                        <div>
+                                            <span>Tipo</span>
+                                            <select>
+                                                {dona.modo.map((opcion) => (
+                                                    <option key={opcion} value={opcion}>
+                                                     {opcion}
+                                                 </option>
+                                                ))}
+                                            </select>
+                                        </div>
 
+                                    )}
+
+                                </div>
                             </div>
-                        </div>
 
-                        <button className={style.boton}>
-                            Consultar producto
-                        </button>
-                    </div>
+                            <button className={style.boton}>
+                                Solicitar pedido
+                            </button>
+                        </div>
                     </article>
                 ))}
-        </div>
+            </div>
         </section >
     )
 }
