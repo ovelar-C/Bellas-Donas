@@ -1,5 +1,5 @@
 //datos de las donas,precio, cantidad, tipo
-import dona1 from './assets/dona1'
+import dona1 from './assets/dona1.png'
 export const donas = [
     {
         tipo: "Chocolate Blanco",
