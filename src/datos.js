@@ -16,12 +16,14 @@ export const donas = [
 ];
 export  const promos = [
     {
+        id:1,
         promo: "Glaseado",
         precio : 25000,
         cantidad : 30,
         img : glaseado
     },
     {
+        id:2,
         promo: "Chocolate",
         precio: 30000,
         cantidad: 30,

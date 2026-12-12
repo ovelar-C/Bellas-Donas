@@ -1,7 +1,10 @@
 import { promos } from '../datos.js'
 import style from '../componentes/stylescss/promos.module.css'
+import { useState } from 'react'
+import Form from './Form.jsx';
 export default function Promo() {
-
+    const [showForm, setShowForm] = useState(false);
+    const [opcion, setOpcion] = useState(null);
     return (
         <>
             <section className={style.productos}>
@@ -10,8 +13,8 @@ export default function Promo() {
                     <span>!Elegí la decoración y la temática a tu elección!</span>
                 </div>
                 <div className={style.grid}>
-                    {promos.map((promo, index) => (
-                        <article className={style.card} key={index}>
+                    {promos.map((promo, id) => (
+                        <article className={style.card} key={id}>
                             <div className={style.imagen}>
                                 {promo.img ?
                                     (
@@ -40,15 +43,21 @@ export default function Promo() {
                                         <strong>{promo.cantidad} unidades</strong>
                                     </div>
                                 </div>
-                                <button className={style.boton}>
-                                    Consultar producto
+                                <button className={style.boton}
+                                    onClick={() => {
+                                        setOpcion(promo);
+                                        setShowForm(true);
+
+                                    }}
+                                >
+                                    Solicitar Pedido
                                 </button>
                             </div>
                         </article>
                     ))}
-
                 </div>
             </section>
+            {showForm && <Form opcion={opcion}/>}
         </>
     )
 }

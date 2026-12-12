@@ -1,0 +1,118 @@
+.cabecera {
+    background: #FDF4E8;
+    text-align: center;
+    padding: 40px 20px 10px;
+}
+
+.cabecera h1 {
+    color: #49332e;
+    font-size: clamp(30px, 5vw, 42px);
+    margin: 0;
+}
+
+.pedido {
+    min-height: 100vh;
+    background: #FDF4E8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    margin-top: -2rem;
+    flex-direction: column;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+}
+
+.formulario {
+    background: #fff;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(90, 55, 45, 0.10);
+    border: 1px solid #f3e5dc;
+}
+
+.campos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.campos label {
+    color: #49332e;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #eadbd3;
+    border-radius: 11px;
+    background: #fffaf6;
+    color: #49332e;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input:focus {
+    border-color: #aa5360;
+    box-shadow: 0 0 0 3px rgba(170, 83, 96, 0.10);
+}
+
+.input:read-only {
+    background: #f8f0eb;
+    color: #8d7770;
+}
+
+.input::placeholder {
+    color: #b8a59c;
+}
+
+.checkbox {
+    width: 19px;
+    height: 19px;
+    accent-color: #aa5360;
+    cursor: pointer;
+    margin: 5px 0 10px;
+}
+
+.boton {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 12px;
+    background: #aa5360;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.boton:hover {
+    background: #e03255;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(170, 83, 96, 0.20);
+}
+
+@media (max-width: 600px) {
+    .pedido {
+        padding: 30px 15px;
+    }
+
+    .formulario {
+        padding: 25px 20px;
+    }
+}

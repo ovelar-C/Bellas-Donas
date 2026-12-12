@@ -33,9 +33,7 @@ function App() {
       <section id='promos'>
         <Promo/>
       </section>
-      <section>
-        <Form/>
-      </section>
+      
     </>
   )
 }
