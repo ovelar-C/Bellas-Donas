@@ -14,7 +14,7 @@ export default function Form(){
 
     const handleSubmit = (e) =>{
         e.preventDefault();
-        const telefono = "5493329476935";
+        const telefono = "5491136155839";
          const texto = `Hola! Tengo una nueva consulta`;
         const url = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
         window.open(url, "_blank");
@@ -22,7 +22,7 @@ export default function Form(){
     }
     return(
         <>
-        <section>
+        <section id="pedido">
             <div>
                 <form onSubmit={handleSubmit}>
                     <div>

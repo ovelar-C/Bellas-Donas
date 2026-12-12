@@ -3,24 +3,20 @@ import dona1 from './assets/dona1.png'
 export const donas = [
     {
         tipo: "Chocolate Blanco",
-        precio: 10000,
-        cantMin : 15,
+        precio: [5000,7500,9000],
         img : dona1
     },
     {
         tipo: "Chocolate Negro",
-        precio: 10000,
-        cantMin: 15,
+        precio: [5000,7500,9000],
         img : dona1
     },
     {
         tipo: "Glaseado",
-        precio: 8000,
-        cantMin: 15,
+        precio: [3500,5000,7000],
         img : dona1
     }
 ];
-
 export  const promos = [
     {
         promo: "Glaseado",
@@ -35,4 +31,6 @@ export  const promos = [
         img : dona1
     }
 ]
+
+export const unidades = [12,20,25];
 

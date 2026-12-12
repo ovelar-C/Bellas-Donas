@@ -105,36 +105,61 @@
 }
 
 .detalles {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 10px;
-    padding: 15px 0;
+    gap: 15px;
+    padding: 18px 0;
+    margin-top: 5px;
     border-top: 1px solid #f1e9e4;
 }
 
 .detalles div {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 
 .detalles span {
-    color: #ca5c29;
-    font-size: 1rem;
-
-    
+    color: #d65a34;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .detalles strong {
-    color: #b87982;
-    font-size: 1.5rem;
+    color: #aa5360;
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+.detalles select {
+    width: 110px;
+    padding: 10px 14px;
+    background-color: #fff7f3;
+    border: 1px solid #e8c9c3;
+    border-radius: 12px;
+    color: #49332e;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
 }
 
-.cantidad strong {
-    color: #66534b;
-    font-size: 1.rem;
+.detalles select:hover {
+    border-color: #aa5360;
+    background-color: #fff0eb;
 }
+
+.detalles select:focus {
+    border-color: #aa5360;
+    box-shadow: 0 0 0 3px rgba(170, 83, 96, 0.12);
+}
+
+
 
 .boton {
     width: 100%;

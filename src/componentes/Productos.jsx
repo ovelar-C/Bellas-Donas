@@ -1,8 +1,18 @@
 
-import {donas} from '../datos.js'
+import { useState } from 'react'
+import { donas, unidades } from '../datos.js'
 import style from './stylescss/productos.module.css'
 
 export default function Productos() {
+    const [cantidades, setCantidades] = useState({});
+
+    function handlePrice(e,index) {
+        setCantidades({
+            ...cantidades,
+            [index]: Number(e.target.value)
+        });
+
+    }
     return (
         <section id='productos' className={style.productos}>
             <div className={style.encabezado}>
@@ -37,22 +47,35 @@ export default function Productos() {
                             <div className={style.detalles}>
                                 <div>
                                     <span>Precio</span>
-                                    <strong>${dona.precio.toLocaleString('es-AR')}</strong>
+                                    <strong>${dona.precio[unidades.indexOf(cantidades[index] || 12)].toLocaleString('es-AR')}</strong>
                                 </div>
 
-                                <div className={style.cantidad}>
-                                    <span>Pedido mínimo</span>
-                                    <strong>{dona.cantMin} unidades</strong>
-                                </div>
+
+                                <div>
+                                    <span>Unidades</span>
+                                    <select
+                                        value={cantidades[index] || 6}
+                                        onChange={(e) =>
+                                            handlePrice(e,index)
+                                        }
+                                    >
+                                    {unidades.map((opcion) => (
+                                        <option key={opcion} value={opcion}>
+                                            {opcion}
+                                        </option>
+                                    ))}
+                                </select>
+
                             </div>
-
-                            <button className={style.boton}>
-                                Consultar producto
-                            </button>
                         </div>
+
+                        <button className={style.boton}>
+                            Consultar producto
+                        </button>
+                    </div>
                     </article>
                 ))}
-            </div>
-        </section>
+        </div>
+        </section >
     )
 }

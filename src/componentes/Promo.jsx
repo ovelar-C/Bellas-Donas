@@ -36,7 +36,7 @@ export default function Promo() {
                                     </div>
 
                                     <div className={style.cantidad}>
-                                        <span>Pedido mínimo</span>
+                                        <span>Cantidad</span>
                                         <strong>{promo.cantidad} unidades</strong>
                                     </div>
                                 </div>
