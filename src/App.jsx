@@ -16,8 +16,10 @@ function App() {
           <div className="presentacion">
             <h1>BELLAS DONAS</h1>
             <p>Un mundo lleno de dulzura</p>
-            <img className='donas' alt='dona' src={dona1}/>
-            <img className='donas' alt='dona' src={dona2}/>
+            <div className='donas'>
+            <img alt='dona' src={dona1}/>
+            <img alt='dona' src={dona2}/>
+            </div>
           </div>
         </div>
       </section>

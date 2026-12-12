@@ -181,16 +181,20 @@ body {
   .donas {
     justify-content: center;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 1rem;
   }
 
   .donas img {
-    width: min(40vw, 145px);
+    width: min(40vw, 10rem);
+    width: max(40vw ,5rem);
     height: auto;
   }
 
   .donas img:nth-child(2) {
-    transform: translateY(-20px);
+    transform: translateY(10px);
+  }
+  .donas img:nth-child(1) {
+    transform: translateY(50px);
   }
 }
 
