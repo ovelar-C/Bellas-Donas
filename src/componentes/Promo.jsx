@@ -6,8 +6,8 @@ export default function Promo() {
         <>
             <section className={style.productos}>
                 <div className={style.encabezado}>
-                    <h1>PROMOS!</h1>
-                    <span>Promos únicas</span>
+                    <h1>¡Promos Personalizadas!</h1>
+                    <span>!Elegí la decoración y la temática a tu elección!</span>
                 </div>
                 <div className={style.grid}>
                     {promos.map((promo, index) => (

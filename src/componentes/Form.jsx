@@ -14,6 +14,10 @@ export default function Form(){
 
     const handleSubmit = (e) =>{
         e.preventDefault();
+        const telefono = "5493329476935";
+         const texto = `Hola! Tengo una nueva consulta`;
+        const url = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
+        window.open(url, "_blank");
         console.log(values);
     }
     return(
