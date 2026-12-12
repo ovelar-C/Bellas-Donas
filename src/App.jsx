@@ -16,11 +16,11 @@ function App() {
           <div className="presentacion">
             <h1>BELLAS DONAS</h1>
             <p>Un mundo lleno de dulzura</p>
-            <div className='donas'>
-            <img alt='dona' src={dona1}/>
-            <img alt='dona' src={dona2}/>
-            </div>
           </div>
+           <div className='donas'>
+            <img className='dona1' alt='dona' src={dona1}/>
+            <img className='dona2' alt='dona' src={dona2}/>
+            </div>
         </div>
       </section>
 
