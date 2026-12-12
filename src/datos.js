@@ -5,7 +5,7 @@ export const donas = [
         tipo: "Chocolate Blanco",
         precio: 10000,
         cantMin : 15,
-        img : "/src/assets/dona1.png"
+        img : dona1
     },
     {
         tipo: "Chocolate Negro",
