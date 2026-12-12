@@ -23,8 +23,8 @@
 }
 
 .encabezado p {
-    color: #927e76;
-    font-size: 15px;
+    color: #4e433e;
+    font-size: 1rem;
 }
 
 .grid {
@@ -99,7 +99,7 @@
 
 .descripcion {
     color: #46362e;
-    font-size: 13px;
+    font-size: 1rem;
     line-height: 1.6;
     margin: 10px 0 20px;
 }
@@ -120,18 +120,20 @@
 }
 
 .detalles span {
-    color: #a18e85;
-    font-size: 11px;
+    color: #ca5c29;
+    font-size: 1rem;
+
+    
 }
 
 .detalles strong {
     color: #b87982;
-    font-size: 17px;
+    font-size: 1.5rem;
 }
 
 .cantidad strong {
     color: #66534b;
-    font-size: 13px;
+    font-size: 1.rem;
 }
 
 .boton {

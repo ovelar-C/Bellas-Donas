@@ -1,6 +1,6 @@
 //datos de las donas,precio, cantidad, tipo
 
-const donas = [
+export const donas = [
     {
         tipo: "Chocolate Blanco",
         precio: 10000,
@@ -21,4 +21,18 @@ const donas = [
     }
 ];
 
-export default donas;
+export  const promos = [
+    {
+        promo: "Glaseado",
+        precio : 25000,
+        cantidad : 30,
+        img : "/src/assets/dona1.png"
+    },
+    {
+        promo: "Chocolate",
+        precio: 30000,
+        cantidad: 30,
+        img : "/src/assets/dona1.png"
+    }
+]
+

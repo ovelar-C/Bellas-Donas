@@ -1,5 +1,5 @@
 
-import data from '../datos.js'
+import {donas} from '../datos.js'
 import style from './stylescss/productos.module.css'
 
 export default function Productos() {
@@ -11,7 +11,7 @@ export default function Productos() {
             </div>
 
             <div className={style.grid}>
-                {data.map((dona, index) => (
+                {donas.map((dona, index) => (
                     <article className={style.card} key={index}>
 
                         <div className={style.imagen}>

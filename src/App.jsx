@@ -3,6 +3,8 @@ import Nav from './componentes/Nav'
 import dona1 from './assets/dona1.png'
 import dona2 from './assets/dona2.png'
 import Productos from './componentes/Productos'
+import Form from './componentes/Form'
+import Promo from './componentes/Promo'
 
 function App() {
   return (
@@ -22,7 +24,12 @@ function App() {
 
       <section className="productos">
         <Productos/>
-
+      </section>
+      <section id='promos'>
+        <Promo/>
+      </section>
+      <section>
+        <Form/>
       </section>
     </>
   )
