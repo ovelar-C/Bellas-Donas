@@ -20,6 +20,11 @@ export default function Form({ opcion }) {
         //const telefono = "5491136155839";
         const telefono = "5493329476935"
 
+       if(values.decoracion) {
+          setValues.decoracion("Sí");
+       } else {
+          setValues.decoracion("No");
+       }
         const texto = `
         Hola! Tengo una nueva consulta.
         Promoción: ${opcion.promo}
