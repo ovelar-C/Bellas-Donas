@@ -19,19 +19,13 @@ export default function Form({ opcion }) {
         e.preventDefault();
         //const telefono = "5491136155839";
         const telefono = "5493329476935"
-
-       if(values.decoracion) {
-          setValues.decoracion("Sí");
-       } else {
-          setValues.decoracion("No");
-       }
         const texto = `
         Hola! Tengo una nueva consulta.
         Promoción: ${opcion.promo}
         Cantidad: ${opcion.cantidad} unidades
         Precio: $${opcion.precio}
         Temática: ${values.tematica}
-        Con decoración: ${values.decoracion}
+        Con decoración: ${values.decoracion ? "Sí" : "No"}
         `;
 
         const url = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
