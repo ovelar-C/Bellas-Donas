@@ -73,15 +73,19 @@ export default function Form({ opcion }) {
                         <input
                             className={styles.input}
                             type="text"
+                            name="tematica"
                             placeholder="Escribí la Temática"
                             value={values.tematica}
+                            onChange={handleChange}
                         />
 
                         <label>Agregar decoración</label>
                         <input
                             className={styles.checkbox}
                             type="checkbox"
-                            value={values.decoracion}
+                            name="decoracion"
+                            checked={values.decoracion}
+                            onChange={handleChange}
                         />
                     </div>
                      <div className={styles.cuadroboton}>
