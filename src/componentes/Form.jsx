@@ -17,8 +17,7 @@ export default function Form({ opcion }) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        //const telefono = "5491136155839";
-        const telefono = "5493329476935"
+        const telefono = "5491136155839";
         const texto = `
         Hola! Tengo una nueva consulta.
         Promoción: ${opcion.promo}
