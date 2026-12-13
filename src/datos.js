@@ -1,6 +1,7 @@
 //datos de las donas,precio, cantidad, tipo
 import bandeja from './assets/chocolatebandeja.jpg'
 import glaseado from './assets/glaseado.jpg'
+import bandejapromo from './assets/bandejachocolate.png'
 export const donas = [
     {
         tipo: "Chocolate",
@@ -27,9 +28,8 @@ export  const promos = [
         promo: "Chocolate",
         precio: 30000,
         cantidad: 30,
-        img : bandeja
+        img : bandejapromo
     }
 ]
 
 export const unidades = [12,20,25];
-

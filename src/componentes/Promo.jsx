@@ -33,7 +33,7 @@ export default function Promo() {
                             <div className={style.contenido}>
                                 <h2>{promo.promo}</h2>
                                 <div className={style.detalles}>
-                                    <div>
+                                    <div className={style.precio}>
                                         <span>Precio</span>
                                         <strong>${promo.precio.toLocaleString('es-AR')}</strong>
                                     </div>

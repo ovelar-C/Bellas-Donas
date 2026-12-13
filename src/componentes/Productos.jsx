@@ -23,7 +23,6 @@ export default function Productos() {
             <div className={style.grid}>
                 {donas.map((dona, index) => (
                     <article className={style.card} key={index}>
-
                         <div className={style.imagen}>
                             {dona.img ? (
                                 <img src={dona.img} alt={dona.tipo} />
@@ -33,7 +32,7 @@ export default function Productos() {
                                 </div>
                             )}
                             <span className={style.etiqueta}>
-                                Artesanal
+                                Común
                             </span>
                         </div>
 
@@ -45,12 +44,10 @@ export default function Productos() {
                             </p>
 
                             <div className={style.detalles}>
-                                <div>
+                                <div className={style.precio}>
                                     <span>Precio</span>
                                     <strong>${dona.precio[unidades.indexOf(cantidades[index] || 12)].toLocaleString('es-AR')}</strong>
                                 </div>
-
-
                                 <div>
                                     <span>Unidades</span>
                                     <select

@@ -112,6 +112,7 @@
     padding: 18px 0;
     margin-top: 5px;
     border-top: 1px solid #f1e9e4;
+    justify-content: center;
 }
 
 .detalles div {
@@ -179,11 +180,10 @@
 }
 
 @media (max-width: 600px) {
-    .productos {
-        padding: 45px 18px;
-    }
-
     .grid {
         grid-template-columns: 1fr;
+    }
+    .precio span{
+       margin-bottom: 10px;
     }
 }

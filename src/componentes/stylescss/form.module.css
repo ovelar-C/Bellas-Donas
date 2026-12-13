@@ -107,6 +107,23 @@
     box-shadow: 0 7px 18px rgba(170, 83, 96, 0.20);
 }
 
+.cuadroboton{
+   display: flex;
+   flex-direction: row;
+   justify-content: center;
+   align-items: center;
+}
+.boton{
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+.imagen{
+   width: 40px;
+   margin-right: 1rem;
+   margin-left: 1rem;
+}
+
 @media (max-width: 600px) {
     .pedido {
         padding: 30px 15px;

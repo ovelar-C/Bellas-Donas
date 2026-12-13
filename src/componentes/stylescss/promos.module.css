@@ -1,4 +1,3 @@
-
 .productos {
     background: #FDF4E8;
     min-height: 100vh;
@@ -103,37 +102,41 @@
     line-height: 1.6;
     margin: 10px 0 20px;
 }
-
 .detalles {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 10px;
-    padding: 15px 0;
+    gap: 15px;
+    padding: 18px 0;
+    margin-top: 5px;
     border-top: 1px solid #f1e9e4;
 }
 
 .detalles div {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 
 .detalles span {
-    color: #ca5c29;
-    font-size: 1rem;
-
-    
+    color: #d65a34;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .detalles strong {
-    color: #b87982;
-    font-size: 1.5rem;
+    color: #aa5360;
+    font-size: 1.6rem;
+    font-weight: 800;
 }
 
 .cantidad strong {
     color: #66534b;
-    font-size: 1.rem;
+    font-size: 21px;
 }
 
 .boton {
@@ -154,11 +157,10 @@
 }
 
 @media (max-width: 600px) {
-    .productos {
-        padding: 45px 18px;
-    }
-
     .grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1f;
+    }
+    .precio span{
+       margin-bottom: 0rem;
     }
 }

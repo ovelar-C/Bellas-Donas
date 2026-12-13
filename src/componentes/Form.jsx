@@ -1,9 +1,10 @@
 import { useState } from "react";
 import styles from '../componentes/stylescss/form.module.css'
-
+import icon from '../assets/iconWSP.svg'
 export default function Form({ opcion }) {
     const [values, setValues] = useState({
-        name: ""
+       tematica: "",
+       decoracion: false
     })
 
     const handleChange = (e) => {
@@ -16,14 +17,16 @@ export default function Form({ opcion }) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        const telefono = "5491136155839";
+        //const telefono = "5491136155839";
+        const telefono = "5493329476935"
 
         const texto = `
         Hola! Tengo una nueva consulta.
-        Nombre: ${values.name}
         Promoción: ${opcion.promo}
         Cantidad: ${opcion.cantidad} unidades
         Precio: $${opcion.precio}
+        Temática: ${values.tematica}
+        Con decoración: ${values.decoracion}
         `;
 
         const url = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
@@ -32,15 +35,16 @@ export default function Form({ opcion }) {
     }
 
     return (
-        <>
-        <div className="cabezara">
-            <h1>Hace tu pedido</h1>
+       <>
+      <div className="form">
+        <div className={styles.cabecera}>
+            <h1>¡Completá tu pedido!</h1>
         </div>
         <section className={styles.pedido}>
             <div className={styles.contenedor}>
                 <form className={styles.formulario} onSubmit={handleSubmit}>
                     <div className={styles.campos}>
-                        <label>Nombre</label>
+                        <label>Promo</label>
                         <input
                             className={styles.input}
                             type="text"
@@ -70,21 +74,28 @@ export default function Form({ opcion }) {
                             className={styles.input}
                             type="text"
                             placeholder="Escribí la Temática"
+                            value={values.tematica}
                         />
 
                         <label>Agregar decoración</label>
                         <input
                             className={styles.checkbox}
                             type="checkbox"
+                            value={values.decoracion}
                         />
                     </div>
+                     <div className={styles.cuadroboton}>
+                         <button className={styles.boton} type="submit">
+                            Solicitar Pedido
+                           <img className={styles.imagen} src={icon} />
+                         </button>
+                     </div>
 
-                    <button className={styles.boton} type="submit">
-                        Solicitar Pedido
-                    </button>
+
                 </form>
             </div>
-        </section>
+             </section>
+      </div>
     </>
 
     )
