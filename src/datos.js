@@ -1,13 +1,14 @@
-//datos de las donas,precio, cantidad, tipo
-import bandeja from './assets/chocolatebandeja.jpg'
+import chocolate from './assets/chocolatebandeja.jpg'
 import glaseado from './assets/glaseado.jpg'
 import bandejapromo from './assets/bandejachocolate.png'
+
 export const donas = [
     {
         tipo: "Chocolate",
         precio: [5000,7500,10000],
-        img : bandeja,
-        modo : ["Blanco", "Negro", "Mixto"]
+        img : chocolate,
+        modo: ["Blanco", "Negro", "Mixto"],
+        presentacion : ["Bandeja", "Paleta", "Caja"]
     },
     {
         tipo: "Glaseado",

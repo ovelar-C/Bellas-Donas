@@ -4,7 +4,6 @@ import dona1 from './assets/dona1.png'
 import dona2 from './assets/dona2.png'
 import dona0 from './assets/dona0.png'
 import Productos from './componentes/Productos'
-import Form from './componentes/Form'
 import Promo from './componentes/Promo'
 
 function App() {
@@ -33,7 +32,7 @@ function App() {
       <section id='promos'>
         <Promo/>
       </section>
-      
+
     </>
   )
 }
