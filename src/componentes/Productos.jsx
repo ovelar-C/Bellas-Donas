@@ -5,7 +5,6 @@ import { handleWSP } from "../mensaje.js";
 
 export default function Productos() {
    const [cantidades, setCantidades] = useState({});
-   const [pedido, setPedido] = useState(null);
    const [tipos, setTipos] = useState({});
 
    function handlePrice(e, index) {
@@ -22,11 +21,12 @@ export default function Productos() {
       };
       const precio = dona.precio[unidades.indexOf(pedido.cantidad)];
 
-      setPedido(pedido);
       const texto = `
-         Dona: ${pedido.tipo}
-         Cantidad: ${pedido.cantidad} unidades
-         Precio: $${precio.toLocaleString("es-AR")}
+         Hola! 👋 Quiero hacer un pedido! 🍩
+         *Dona de:* ${pedido.modo}
+         *Tipo:* ${pedido.tipo}
+         *Cantidad:* ${pedido.cantidad} unidades
+         *Precio:* $${precio.toLocaleString("es-AR")}
       `;
       handleWSP(texto);
       console.log(pedido);

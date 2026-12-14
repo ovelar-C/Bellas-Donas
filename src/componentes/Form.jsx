@@ -19,12 +19,12 @@ export default function Form({ opcion }) {
     const handleSubmit = (e) => {
         e.preventDefault();
         const texto = `
-        Hola! Tengo una nueva consulta.
-        Promoción: ${opcion.promo}
-        Cantidad: ${opcion.cantidad} unidades
-        Precio: $${opcion.precio}
-        Temática: ${values.tematica}
-        Con decoración: ${values.decoracion ? "Sí" : "No"}
+        Hola! 👋 Quiero hacer un pedido. 🍩
+        *Promoción:* ${opcion.promo}
+        *Cantidad:* ${opcion.cantidad} unidades
+        *Precio:* $${opcion.precio}
+        *Temática:* ${values.tematica}
+        *Con decoración:* ${values.decoracion ? "Sí" : "No"}
         `;
        handleWSP(texto);
         console.log(values);
