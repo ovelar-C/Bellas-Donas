@@ -19,6 +19,7 @@ const promoGlaseado = new Promocion(
 );
 //COmposición
 // donas comunes
+//
 export const donasComunes = [
    new DonaChocolate(1, chocolate),
    new DonaGlaseado(2, glaseado),

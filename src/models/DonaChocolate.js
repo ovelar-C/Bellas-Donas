@@ -19,7 +19,7 @@ export class DonaChocolate extends Dona {
          }
       ]
       super(id, "Chocolate", img, presentaciones, promocion);
-      this.tipo = tipos;
+      this.tipos = tipos;
       this.info = info;
    }
 }

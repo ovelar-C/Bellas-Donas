@@ -17,7 +17,7 @@ export class DonaGlaseado extends Dona {
             precio : 7000
          }
       ]
-      super(id, "Glaseado", img, promocion,presentaciones);
+      super(id, "Glaseado", img, presentaciones,promocion);
       this.info = info;
    }
 }
