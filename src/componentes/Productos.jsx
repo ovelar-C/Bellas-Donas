@@ -5,7 +5,7 @@ import { handleWSP } from "../mensaje.js";
 
 export default function Productos() {
    const [cantidades, setCantidades] = useState({});
-   const [tipos, setTipos] = useState({});
+   const [modos, setmodos] = useState({});
 
    function handlePrice(e, index) {
       setCantidades((prev) => ({
@@ -13,23 +13,23 @@ export default function Productos() {
          [index]: Number(e.target.value),
       }));
    }
-   function handleText(dona, index) {
+   function handleText(dona, index,tipo) {
       const pedido = {
          ...dona,
          cantidad: cantidades[index] || 12,
-         tipo: tipos[index] || dona.modo?.[0],
+         tipo: modos[index],
       };
       const precio = dona.precio[unidades.indexOf(pedido.cantidad)];
 
       const texto = `
          Hola! 👋 Quiero hacer un pedido! 🍩
-         *Dona de:* ${pedido.modo}
-         *Tipo:* ${pedido.tipo}
+         *Dona de:* ${tipo}
+         *Tipo:* ${pedido.modo[index]}
          *Cantidad:* ${pedido.cantidad} unidades
          *Precio:* $${precio.toLocaleString("es-AR")}
       `;
       handleWSP(texto);
-      console.log(pedido);
+      console.log(texto);
    }
    return (
       <>
@@ -87,10 +87,10 @@ export default function Productos() {
                                  <div>
                                     <span>Tipo</span>
                                     <select
-                                       value={tipos[index] || dona.modo[0]}
+                                       value={modos[index]}
                                        onChange={(e) => {
-                                          setTipos({
-                                             ...tipos,
+                                          setmodos({
+                                             ...modos,
                                              [index]: e.target.value,
                                           });
                                        }}
@@ -107,7 +107,7 @@ export default function Productos() {
                         </div>
                         <button
                            className={style.boton}
-                           onClick={() => handleText(dona, index)}
+                           onClick={() => handleText(dona, index, dona.tipo)}
                         >
                            Solicitar pedido
                         </button>
