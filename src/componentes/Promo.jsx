@@ -3,9 +3,9 @@ import style from '../componentes/stylescss/promos.module.css'
 import { useState } from 'react'
 import Form from './Form.jsx';
 export default function Promo() {
-    const [showForm, setShowForm] = useState(false);
-    const [opcion, setOpcion] = useState(null);
-    return (
+   const [showForm, setShowForm] = useState(false);
+   const [opcion, setOpcion] = useState(null);
+   return (
         <>
             <section className={style.productos}>
                 <div className={style.encabezado}>
@@ -45,9 +45,8 @@ export default function Promo() {
                                 </div>
                                 <button className={style.boton}
                                     onClick={() => {
-                                        setOpcion(promo);
-                                        setShowForm(true);
-
+                                       setOpcion(promo);
+                                       setShowForm(true);
                                     }}
                                 >
                                     Solicitar Pedido
@@ -57,7 +56,19 @@ export default function Promo() {
                     ))}
                 </div>
             </section>
-            {showForm && <Form opcion={opcion}/>}
+           {showForm && (
+              <div className={style.modalOverlay}>
+                 <div className={style.modal}>
+                    <button
+                       onClick={() => setShowForm(false)}
+                    >
+                       X
+                    </button>
+                    <Form opcion={opcion} />
+                 </div>
+              </div>
+           )}
+
         </>
     )
 }

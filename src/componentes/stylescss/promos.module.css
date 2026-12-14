@@ -155,6 +155,33 @@
 .boton:hover {
     background: #e03255;
 }
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.modal {
+    background: white;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    border-radius: 15px;
+    padding: 20px;
+}
 
 @media (max-width: 600px) {
     .grid {

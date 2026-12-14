@@ -1,6 +1,7 @@
 import { useState } from "react";
 import styles from '../componentes/stylescss/form.module.css'
 import icon from '../assets/iconWSP.svg'
+import { handleWSP } from "../mensaje";
 export default function Form({ opcion }) {
     const [values, setValues] = useState({
        tematica: "",
@@ -8,16 +9,15 @@ export default function Form({ opcion }) {
     })
 
     const handleChange = (e) => {
-        const { name, value } = e.target;
+        const { name, value, type, checked } = e.target;
         setValues({
             ...values,
-            [name]: value
+            [name]: type === "checkbox" ? checked : value
         });
     };
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        const telefono = "5491136155839";
         const texto = `
         Hola! Tengo una nueva consulta.
         Promoción: ${opcion.promo}
@@ -26,19 +26,17 @@ export default function Form({ opcion }) {
         Temática: ${values.tematica}
         Con decoración: ${values.decoracion ? "Sí" : "No"}
         `;
-
-        const url = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
-        window.open(url, "_blank");
+       handleWSP(texto);
         console.log(values);
     }
 
     return (
        <>
       <div className="form">
-        <div className={styles.cabecera}>
+         <div className={styles.cabecera}>
             <h1>¡Completá tu pedido!</h1>
-        </div>
-        <section className={styles.pedido}>
+         </div>
+         <section className={styles.pedido}>
             <div className={styles.contenedor}>
                 <form className={styles.formulario} onSubmit={handleSubmit}>
                     <div className={styles.campos}>
@@ -92,11 +90,9 @@ export default function Form({ opcion }) {
                            <img className={styles.imagen} src={icon} />
                          </button>
                      </div>
-
-
                 </form>
             </div>
-             </section>
+         </section>
       </div>
     </>
 

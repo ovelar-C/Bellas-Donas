@@ -1,93 +1,121 @@
-
-import { useState } from 'react'
-import { donas, unidades } from '../datos.js'
-import style from './stylescss/productos.module.css'
+import { useState } from "react";
+import { donas, unidades } from "../datos.js";
+import style from "./stylescss/productos.module.css";
+import { handleWSP } from "../mensaje.js";
 
 export default function Productos() {
-    const [cantidades, setCantidades] = useState({});
+   const [cantidades, setCantidades] = useState({});
+   const [pedido, setPedido] = useState(null);
+   const [tipos, setTipos] = useState({});
 
-    function handlePrice(e, index) {
-        setCantidades({
-            ...cantidades,
-            [index]: Number(e.target.value)
-        });
+   function handlePrice(e, index) {
+      setCantidades((prev) => ({
+         ...prev,
+         [index]: Number(e.target.value),
+      }));
+   }
+   function handleText(dona, index) {
+      const pedido = {
+         ...dona,
+         cantidad: cantidades[index] || 12,
+         tipo: tipos[index] || dona.modo?.[0],
+      };
+      const precio = dona.precio[unidades.indexOf(pedido.cantidad)];
 
-    }
-    return (
-        <section id='productos' className={style.productos}>
+      setPedido(pedido);
+      const texto = `
+         Dona: ${pedido.tipo}
+         Cantidad: ${pedido.cantidad} unidades
+         Precio: $${precio.toLocaleString("es-AR")}
+      `;
+      handleWSP(texto);
+      console.log(pedido);
+   }
+   return (
+      <>
+         <section id="productos" className={style.productos}>
             <div className={style.encabezado}>
-                <h1>¡Elegí tus donas!</h1>
-                <p>Pequeños placeres para disfrutar en cada momento.</p>
+               <h1>¡Elegí tus donas!</h1>
+               <p>Pequeños placeres para disfrutar en cada momento.</p>
             </div>
 
             <div className={style.grid}>
-                {donas.map((dona, index) => (
-                    <article className={style.card} key={index}>
-                        <div className={style.imagen}>
-                            {dona.img ? (
-                                <img src={dona.img} alt={dona.tipo} />
-                            ) : (
-                                <div className={style.sinImagen}>
-                                    🍩
-                                </div>
-                            )}
-                            <span className={style.etiqueta}>
-                                Común
-                            </span>
-                        </div>
+               {donas.map((dona, index) => (
+                  <article className={style.card} key={index}>
+                     <div className={style.imagen}>
+                        {dona.img ? (
+                           <img src={dona.img} alt={dona.tipo} />
+                        ) : (
+                           <div className={style.sinImagen}>🍩</div>
+                        )}
+                        <span className={style.etiqueta}>Común</span>
+                     </div>
 
-                        <div className={style.contenido}>
-                            <h2>{dona.tipo}</h2>
+                     <div className={style.contenido}>
+                        <h2>{dona.tipo}</h2>
 
-                            <p className={style.descripcion}>
-                                Una deliciosa dona preparada con ingredientes seleccionados.
-                            </p>
+                        <p className={style.descripcion}>
+                           Una deliciosa dona preparada con ingredientes
+                           seleccionados.
+                        </p>
 
-                            <div className={style.detalles}>
-                                <div className={style.precio}>
-                                    <span>Precio</span>
-                                    <strong>${dona.precio[unidades.indexOf(cantidades[index] || 12)].toLocaleString('es-AR')}</strong>
-                                </div>
-                                <div>
-                                    <span>Unidades</span>
+                        <div className={style.detalles}>
+                           <div className={style.precio}>
+                              <span>Precio</span>
+                              <strong>
+                                 $
+                                 {dona.precio[
+                                    unidades.indexOf(cantidades[index] || 12)
+                                 ].toLocaleString("es-AR")}
+                              </strong>
+                           </div>
+                           <div>
+                              <span>Unidades</span>
+                              <select
+                                 value={cantidades[index] || 12}
+                                 onChange={(e) => handlePrice(e, index)}
+                              >
+                                 {unidades.map((opcion) => (
+                                    <option key={opcion} value={opcion}>
+                                       {opcion}
+                                    </option>
+                                 ))}
+                              </select>
+                           </div>
+                           <div>
+                              {dona.modo && dona.modo.length > 0 && (
+                                 <div>
+                                    <span>Tipo</span>
                                     <select
-                                        value={cantidades[index] || 6}
-                                        onChange={(e) =>
-                                            handlePrice(e, index)
-                                        }
+                                       value={tipos[index] || dona.modo[0]}
+                                       onChange={(e) => {
+                                          setTipos({
+                                             ...tipos,
+                                             [index]: e.target.value,
+                                          });
+                                       }}
                                     >
-                                        {unidades.map((opcion) => (
-                                            <option key={opcion} value={opcion}>
-                                                {opcion}
-                                            </option>
-                                        ))}
+                                       {dona.modo.map((opcion) => (
+                                          <option key={opcion} value={opcion}>
+                                             {opcion}
+                                          </option>
+                                       ))}
                                     </select>
-                                </div>
-                                <div>
-                                    {dona.modo && dona.modo.length > 0 && (
-                                        <div>
-                                            <span>Tipo</span>
-                                            <select>
-                                                {dona.modo.map((opcion) => (
-                                                    <option key={opcion} value={opcion}>
-                                                     {opcion}
-                                                 </option>
-                                                ))}
-                                            </select>
-                                        </div>
-
-                                    )}
-
-                                </div>
-                            </div>
-
-                            <button className={style.boton}>
-                                Solicitar pedido
-                            </button>
+                                 </div>
+                              )}
+                           </div>
                         </div>
-                    </article>
-                ))}
+                        <button
+                           className={style.boton}
+                           onClick={() => handleText(dona, index)}
+                        >
+                           Solicitar pedido
+                        </button>
+                     </div>
+                  </article>
+               ))}
             </div>
-        </section >
-    )
+         </section>
+      </>
+   );
 }
