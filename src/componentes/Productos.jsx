@@ -7,7 +7,6 @@ import { donasComunes } from "../data/donas.js";
 export default function Productos() {
    const [cantidades, setCantidades] = useState({});
    const [modos, setModos] = useState({});
-   const [presentaciones, setPresentaciones] = useState({});
 
    function handlePrice(e, id) {
       setCantidades((prev) => ({
@@ -21,12 +20,6 @@ export default function Productos() {
          [id]: e.target.value,
       }));
    }
-   function handlePresentacion(e, id) {
-      setPresentaciones((prev) => ({
-         ...prev,
-         [id]: e.target.value,
-      }));
-   }
    function handleText(dona) {
       const cantidad = cantidades[dona.id] ?? dona.info[0].cantidad;
 
@@ -36,12 +29,9 @@ export default function Productos() {
 
       const tipo = modos[dona.id] ?? dona.tipos?.[0] ?? "No aplica";
 
-      const presentacion = presentaciones[dona.id] ?? dona.presentaciones[0];
-
       const texto = `
          Hola! 👋 Quiero hacer un pedido! 🍩
          *Dona:* ${dona.nombre}
-         *Presentación:* ${presentacion}
          *Tipo:* ${tipo}
          *Cantidad:* ${infoSeleccionada.cantidad} unidades
          *Precio:* $${infoSeleccionada.precio.toLocaleString("es-AR")}
@@ -115,25 +105,6 @@ export default function Productos() {
                                  </select>
                               </div>
 
-                              {/* PRESENTACIÓN */}
-                              <div>
-                                 <span>Presentación</span>
-                                 <select
-                                    value={
-                                       presentaciones[dona.id] ??
-                                       dona.presentaciones[0]
-                                    }
-                                    onChange={(e) =>
-                                       handlePresentacion(e, dona.id)
-                                    }
-                                 >
-                                    {dona.presentaciones.map((opcion) => (
-                                       <option key={opcion} value={opcion}>
-                                          {opcion}
-                                       </option>
-                                    ))}
-                                 </select>
-                              </div>
                               {/* TIPO DE CHOCOLATE */}
                               {dona.tipos?.length > 0 && (
                                  <div>

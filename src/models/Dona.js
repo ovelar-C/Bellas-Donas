@@ -1,9 +1,8 @@
 export class Dona{
-   constructor(id, nombre, img, presentaciones, promocion = null){
+   constructor(id, nombre, img, promocion = null){
       this.id = id;
       this.nombre = nombre;
       this.img = img;
-      this.presentaciones = presentaciones;
       this.promocion = promocion;
    }
 }

@@ -212,7 +212,7 @@
 
 @media (max-width: 600px) {
     .grid {
-        grid-template-columns: 1f;
+        grid-template-columns: 1fr;
     }
     .precio span{
        margin-bottom: 0rem;

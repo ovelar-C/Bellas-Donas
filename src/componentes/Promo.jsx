@@ -25,7 +25,7 @@ export default function Promo() {
       const cantidad = promo.promocion.cantidad;
       const precio = promo.promocion.precio;
 
-      const presentacion = presentaciones[promo.id] ?? promo.presentaciones[0];
+      const presentacion = presentaciones[promo.id] ?? promo.promocion.presentaciones[0];
 
       const tipo = modos[promo.id] ?? promo.tipos?.[0] ?? null;
 
@@ -83,13 +83,13 @@ export default function Promo() {
                                  <select
                                     value={
                                        presentaciones[promo.id] ??
-                                       promo.presentaciones[0]
+                                       promo.promocion.presentaciones[0]
                                     }
                                     onChange={(e) =>
                                        handlePresentacion(e, promo.id)
                                     }
                                  >
-                                    {promo.presentaciones.map((opcion) => (
+                                    {promo.promocion.presentaciones.map((opcion) => (
                                        <option key={opcion} value={opcion}>
                                           {opcion}
                                        </option>

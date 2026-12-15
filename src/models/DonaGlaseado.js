@@ -2,7 +2,6 @@ import { Dona } from "./Dona";
 
 export class DonaGlaseado extends Dona {
    constructor(id, img, promocion = null) {
-      const presentaciones = ["Bandeja", "Paleta", "Caja"];
       const info = [
          {
             cantidad: 12,
@@ -17,7 +16,7 @@ export class DonaGlaseado extends Dona {
             precio : 7000
          }
       ]
-      super(id, "Glaseado", img, presentaciones,promocion);
+      super(id, "Glaseado", img,promocion);
       this.info = info;
    }
 }
