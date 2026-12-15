@@ -158,7 +158,9 @@ export default function Promo() {
          {showForm && (
             <div className={style.modalOverlay}>
                <div className={style.modal}>
-                  <button onClick={() => setShowForm(false)}>X</button>
+                  <button
+                     className={style.boton}
+                     onClick={() => setShowForm(false)}>X</button>
                   <Form opcion={opcion} />
                </div>
             </div>

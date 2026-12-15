@@ -5,6 +5,7 @@ import dona2 from './assets/dona2.webp'
 import dona0 from './assets/dona0.webp'
 import Productos from './componentes/Productos'
 import Promo from './componentes/Promo'
+import Presentacion from './componentes/Presentaciones'
 
 function App() {
   return (
@@ -26,6 +27,9 @@ function App() {
         </div>
       </section>
 
+        <section id='presentaciones'>
+           <Presentacion/>
+        </section>
       <section className="productos">
         <Productos/>
       </section>
