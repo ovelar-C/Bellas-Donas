@@ -6,16 +6,9 @@ import Form from "./Form.jsx";
 export default function Promo() {
    const [showForm, setShowForm] = useState(false);
    const [opcion, setOpcion] = useState(null);
-   const [cantidades, setCantidades] = useState({});
    const [modos, setModos] = useState({});
    const [presentaciones, setPresentaciones] = useState({});
 
-   function handlePrice(e, id) {
-      setCantidades((prev) => ({
-         ...prev,
-         [id]: Number(e.target.value),
-      }));
-   }
    function handleModo(e, id) {
       setModos((prev) => ({
          ...prev,
@@ -29,9 +22,8 @@ export default function Promo() {
       }));
    }
    function handlePedido(promo) {
-      const cantidad = cantidades[promo.id] ?? promo.info[0].cantidad;
-
-      const info = promo.info.find((item) => item.cantidad === cantidad);
+      const cantidad = promo.promocion.cantidad;
+      const precio = promo.promocion.precio;
 
       const presentacion = presentaciones[promo.id] ?? promo.presentaciones[0];
 
@@ -40,11 +32,10 @@ export default function Promo() {
       setOpcion({
          ...promo,
          cantidad,
-         precio: info.precio,
+         precio,
          presentacion,
          tipo,
       });
-
       setShowForm(true);
    }
 
@@ -57,12 +48,6 @@ export default function Promo() {
             </div>
             <div className={style.grid}>
                {donasPromos.map((promo, id) => {
-                  const cantidadSeleccionada =
-                     cantidades[promo.id] ?? promo.info[0].cantidad;
-
-                  const infoSeleccionada = promo.info.find(
-                     (item) => item.cantidad === cantidadSeleccionada,
-                  );
                   return (
                      <article className={style.card} key={id}>
                         <div className={style.imagen}>
@@ -83,7 +68,7 @@ export default function Promo() {
                                  <span>Precio</span>
                                  <strong>
                                     $
-                                    {infoSeleccionada.precio.toLocaleString(
+                                    {promo.promocion.precio.toLocaleString(
                                        "es-AR",
                                     )}
                                  </strong>
@@ -91,19 +76,7 @@ export default function Promo() {
 
                               <div>
                                  <span>Unidades</span>
-                                 <select
-                                    value={cantidadSeleccionada}
-                                    onChange={(e) => handlePrice(e, promo.id)}
-                                 >
-                                    {promo.info.map((opcion) => (
-                                       <option
-                                          key={opcion.cantidad}
-                                          value={opcion.cantidad}
-                                       >
-                                          {opcion.cantidad}
-                                       </option>
-                                    ))}
-                                 </select>
+                                 <strong>{promo.promocion.cantidad}</strong>
                               </div>
                               <div>
                                  <span>Presentación</span>
@@ -160,7 +133,10 @@ export default function Promo() {
                <div className={style.modal}>
                   <button
                      className={style.boton}
-                     onClick={() => setShowForm(false)}>X</button>
+                     onClick={() => setShowForm(false)}
+                  >
+                     X
+                  </button>
                   <Form opcion={opcion} />
                </div>
             </div>
