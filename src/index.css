@@ -1,128 +1,127 @@
 :root {
-  /* PALETA DE COLORES */
-  --color-principal: #FDF4E8;
-  --color-secundario: #EBCFC0;
+   /* PALETA DE COLORES */
+   --color-principal: #fdf4e8;
+   --color-secundario: #ebcfc0;
 
-  --chocolate: #633B32;
-  --rosa: #D99A91;
-  --caramelo: #B97855;
-  --durazno: #EBCFC0;
+   --chocolate: #633b32;
+   --rosa: #d99a91;
+   --caramelo: #b97855;
+   --durazno: #ebcfc0;
 
-  /* TEXTOS */
-  --h1: #ffffff;
-  --subtitulo: #8C594B;
-  --links: #FFFFFF;
+   /* TEXTOS */
+   --h1: #ffffff;
+   --subtitulo: #8c594b;
+   --links: #ffffff;
 
-  /* SUPERFICIES Y EFECTOS */
-  --blanco: #FFFFFF;
-  --sombra: rgba(99, 59, 50, 0.15);
+   /* SUPERFICIES Y EFECTOS */
+   --blanco: #ffffff;
+   --sombra: rgba(99, 59, 50, 0.15);
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
 }
 
 body {
-  background-color: var(--color-principal);
+   background-color: var(--color-principal);
 }
 
 .portada {
-  width: 100%;
-  min-height: 650px;
-  height: auto;
-  position: relative;
-  overflow: hidden;
+   width: 100%;
+   min-height: 650px;
+   height: auto;
+   position: relative;
+   overflow: hidden;
 
-  background-image: url('./assets/fondo.png');
-  background-size: cover;
-  background-position: center;
+   background-image: url("./assets/fondo.webp");
+   background-size: cover;
+   background-position: center;
 }
 
 .contenido {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
 
-  max-width: 1200px;
-  margin: auto;
-  padding: 60px 50px;
+   max-width: 1200px;
+   margin: auto;
+   padding: 60px 50px;
 }
 
 .presentacion {
-  z-index: 2;
-  display: flex;
-  justify-content: left;
-  align-items: center;
-  flex-direction: column;
+   z-index: 2;
+   display: flex;
+   justify-content: left;
+   align-items: center;
+   flex-direction: column;
 }
 
 .presentacion h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(2.5rem, 5vw, 5rem);
-  color: white;
-  letter-spacing: 3px;
-  padding: 0;
-  margin-top: 3rem;
-  text-align: center;
-
+   font-family: Georgia, serif;
+   font-size: clamp(2.5rem, 5vw, 5rem);
+   color: white;
+   letter-spacing: 3px;
+   padding: 0;
+   margin-top: 3rem;
+   text-align: center;
 }
 
 .presentacion p {
-  color: white;
-  font-size: 1.2rem;
-  margin-top: 20px;
+   color: lightgray;
+   font-size: 1.2rem;
+   margin-top: 20px;
 }
 
 /* CONTENEDOR DE DONAS */
 .donas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   pointer-events: none;
+   z-index: 1;
 }
 
 .donas img {
-  position: absolute;
-  height: auto;
+   position: absolute;
+   height: auto;
 }
 
 /* DONA 1 */
 .dona1 {
-  width: clamp(150px, 30vw, 350px);
-  top: 100px;
-  right: 5%;
+   width: clamp(150px, 30vw, 350px);
+   top: 100px;
+   right: 5%;
 }
 
 /* DONA 2 */
 .dona2 {
-  width: clamp(200px, 30vw, 300px);
-  top: 320px;
-  right: 40%;
+   width: clamp(200px, 30vw, 300px);
+   top: 320px;
+   right: 40%;
 }
 /* DONA 0 */
 .dona0 {
-  width: clamp(250px, 30vw, 300px);
-  top: 300px;
-  right: 75%;
+   width: clamp(250px, 30vw, 300px);
+   top: 300px;
+   right: 75%;
 }
 
 /* BARRA DE NAVEGACION */
 .barra {
-  width: 100%;
-  margin: 0 auto;
+   width: 100%;
+   margin: 0 auto;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 15px;
 
-  padding: 18px 25px;
+   padding: 18px 25px;
 
-  /*
+   /*
   background: linear-gradient(
     to bottom,
     rgba(105, 43, 28, 0.85),
@@ -130,166 +129,159 @@ body {
     transparent
   );
   */
-  background-color: #41070788;
+   background-color: #41070788;
 
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+   backdrop-filter: blur(8px);
+   -webkit-backdrop-filter: blur(8px);
 
-position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   z-index: 1000;
 }
 
 /* ENLACES */
 .barra a {
-  color: var(--links);
-  text-decoration: none;
-  font-size: 1.5rem;
-  font-family: monospace;
-  padding: 12px 20px;
-  transition: all 0.3s ease;
+   color: var(--links);
+   text-decoration: none;
+   font-size: 1.5rem;
+   font-family: monospace;
+   padding: 12px 20px;
+   transition: all 0.3s ease;
 }
 
 .barra a:hover {
-  color: #F8D8BD;
-  transform: translateY(-2px);
+   color: #f8d8bd;
+   transform: translateY(-2px);
 }
 
 /* TABLETS */
 @media (max-width: 900px) {
+   .contenido {
+      padding: 50px 30px;
+      gap: 20px;
+   }
 
-  .contenido {
-    padding: 50px 30px;
-    gap: 20px;
-  }
+   .presentacion h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--h1);
+   }
 
+   .donas img {
+      height: auto;
+   }
 
-  .presentacion h1 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    color: var(--h1);
-  }
+   .dona1 {
+      width: 340px;
+      top: 120px;
+      right: 30px;
+   }
 
-  .donas img {
-    height: auto;
-  }
-
-  .dona1 {
-    width: 340px;
-    top: 120px;
-    right: 30px;
-  }
-
-  .dona2 {
-    width: 290px;
-    top: 350px;
-    right: 350px;
-  }
+   .dona2 {
+      width: 290px;
+      top: 350px;
+      right: 350px;
+   }
 }
 
 .barra {
-  gap: 5px;
+   gap: 5px;
 }
 
 .barra a {
-  font-size: 1.1rem;
-  padding: 10px;
+   font-size: 1.1rem;
+   padding: 10px;
 }
-
-
 
 /* CELULARES */
 @media (max-width: 600px) {
+   .portada {
+      min-height: 100svh;
+      background-position: center;
+   }
 
-  .portada {
-    min-height: 100svh;
-    background-position: center;
-  }
+   .barra {
+      width: 100%;
+      padding: 15px 5px;
+      gap: 0;
+      flex-wrap: wrap;
+   }
 
-  .barra {
-    width: 100%;
-    padding: 15px 5px;
-    gap: 0;
-    flex-wrap: wrap;
-  }
+   .barra a {
+      font-size: 0.85rem;
+      padding: 10px 8px;
+   }
 
-  .barra a {
-    font-size: 0.85rem;
-    padding: 10px 8px;
-  }
+   .contenido {
+      flex-direction: column;
+      text-align: center;
+      padding: 60px 20px 30px;
+      gap: 40px;
+   }
 
-  .contenido {
-    flex-direction: column;
-    text-align: center;
-    padding: 60px 20px 30px;
-    gap: 40px;
-  }
+   .presentacion h1 {
+      font-size: clamp(2rem, 9vw, 3rem);
+      letter-spacing: 0.5rem;
+      color: white;
+      margin-top: 4rem;
+   }
 
-  .presentacion h1 {
-    font-size: clamp(2rem, 9vw, 3rem);
-    letter-spacing: 0.5rem;
-    color: var(--h1);
-    margin-top: 4rem;
-  }
+   .presentacion p {
+      font-size: 1rem;
+      color: lightgray;
+   }
 
-  .presentacion p {
-    font-size: 1rem;
-    color: var(--h1);
-  }
+   .donas {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+   }
 
-  .donas {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-  }
+   .dona1 {
+      width: 150px;
+      top: 240px;
+      right: 0;
+   }
 
-  .dona1 {
-    width: 150px;
-    top: 240px;
-    right: 0;
-  }
-
-  .dona2 {
-    width: 190px;
-    top: 390px;
-    left: 10;
-    right: auto;
-  }
-  .dona0{
-    width: 180px;
-    top: 310px;
-    left: 0;
-    right: auto;
-  }
+   .dona2 {
+      width: 190px;
+      top: 390px;
+      left: 10;
+      right: auto;
+   }
+   .dona0 {
+      width: 180px;
+      top: 310px;
+      left: 0;
+      right: auto;
+   }
 }
-
 
 /* CELULARES MUY PEQUEÑOS */
 @media (max-width: 360px) {
+   .barra a {
+      font-size: 0.75rem;
+      padding: 8px 5px;
+   }
 
-  .barra a {
-    font-size: 0.75rem;
-    padding: 8px 5px;
-  }
+   .contenido {
+      padding: 40px 12px;
+   }
 
-  .contenido {
-    padding: 40px 12px;
-  }
-
-  .presentacion h1 {
-    font-size: 1.9rem;
-  }
+   .presentacion h1 {
+      font-size: 1.9rem;
+   }
 }
-
 
 /* EFECTOS GENERALES */
 .barra a {
-  transition: color 0.3s ease, transform 0.3s ease;
+   transition:
+      color 0.3s ease,
+      transform 0.3s ease;
 }
 
 .barra a:hover {
-  color: rgb(104, 34, 7);
-  transform: translateY(-2px);
+   color: rgb(104, 34, 7);
+   transform: translateY(-2px);
 }

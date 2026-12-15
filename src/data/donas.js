@@ -2,9 +2,9 @@ import { DonaChocolate } from "../models/DonaChocolate";
 import { Promocion } from "../models/Promocion";
 import { DonaGlaseado } from "../models/DonaGlaseado";
 //imagenes
-import chocolate from '../assets/chocolatebandeja.jpg'
-import glaseado from '../assets/glaseado.jpg'
-import bandejapromochocolate from '../assets/bandejachocolate.png'
+import chocolate from '../assets/chocolatebandeja.webp'
+import glaseado from '../assets/glaseado.webp'
+import promochocolate from '../assets/promochocolate.webp'
 
 //CREAMOS PROMOCIONES
 const promoChocolate = new Promocion(
@@ -28,7 +28,7 @@ export const donasComunes = [
 export const donasPromos = [
     new DonaChocolate(
       3,
-      bandejapromochocolate,
+      promochocolate,
       promoChocolate
    ),
    new DonaGlaseado(

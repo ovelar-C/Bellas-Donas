@@ -1,8 +1,8 @@
 import './App.css'
 import Nav from './componentes/Nav'
-import dona1 from './assets/dona1.png'
-import dona2 from './assets/dona2.png'
-import dona0 from './assets/dona0.png'
+import dona1 from './assets/dona1.webp'
+import dona2 from './assets/dona2.webp'
+import dona0 from './assets/dona0.webp'
 import Productos from './componentes/Productos'
 import Promo from './componentes/Promo'
 

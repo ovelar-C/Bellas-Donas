@@ -20,11 +20,14 @@ export default function Form({ opcion }) {
         e.preventDefault();
         const texto = `
         Hola! 👋 Quiero hacer un pedido. 🍩
-        *Promoción:* ${opcion.promo}
+        *Promoción:* ${opcion.nombre}
+        *Tipo:* ${opcion.tipo ? opcion.tipo : opcion.nombre }
         *Cantidad:* ${opcion.cantidad} unidades
         *Precio:* $${opcion.precio}
+        *Presentacion:* ${opcion.presentacion}
         *Temática:* ${values.tematica}
         *Con decoración:* ${values.decoracion ? "Sí" : "No"}
+        *Tipo:* ${opcion.tipo }
         `;
        handleWSP(texto);
         console.log(values);
@@ -44,7 +47,7 @@ export default function Form({ opcion }) {
                         <input
                             className={styles.input}
                             type="text"
-                            value={opcion.promo}
+                            value={opcion.nombre}
                             onChange={handleChange}
                             readOnly
                         />

@@ -9,8 +9,6 @@ export default function Productos() {
    const [modos, setModos] = useState({});
    const [presentaciones, setPresentaciones] = useState({});
 
-   console.log(donasComunes);
-
    function handlePrice(e, id) {
       setCantidades((prev) => ({
          ...prev,

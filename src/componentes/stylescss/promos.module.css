@@ -102,6 +102,7 @@
     line-height: 1.6;
     margin: 10px 0 20px;
 }
+
 .detalles {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -110,6 +111,7 @@
     padding: 18px 0;
     margin-top: 5px;
     border-top: 1px solid #f1e9e4;
+    justify-content: center;
 }
 
 .detalles div {
@@ -133,6 +135,29 @@
     font-size: 1.6rem;
     font-weight: 800;
 }
+.detalles select {
+    width: 110px;
+    padding: 10px 14px;
+    background-color: #fff7f3;
+    border: 1px solid #e8c9c3;
+    border-radius: 12px;
+    color: #49332e;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.detalles select:hover {
+    border-color: #aa5360;
+    background-color: #fff0eb;
+}
+
+.detalles select:focus {
+    border-color: #aa5360;
+    box-shadow: 0 0 0 3px rgba(170, 83, 96, 0.12);
+}
 
 .cantidad strong {
     color: #66534b;
@@ -155,6 +180,7 @@
 .boton:hover {
     background: #e03255;
 }
+
 .modalOverlay {
     position: fixed;
     top: 0;

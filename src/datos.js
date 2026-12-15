@@ -1,7 +1,7 @@
-import chocolate from './assets/chocolatebandeja.jpg'
-import glaseado from './assets/glaseado.jpg'
-import bandejapromo from './assets/bandejachocolate.png'
 
+import glaseado from '../src/assets/glaseado.webp'
+import bandejapromo from '../src/assets/promochocolate.webp'
+/*
 export const donas = [
     {
         tipo: "Chocolate",
@@ -16,6 +16,7 @@ export const donas = [
         img : glaseado,
     }
 ];
+*/
 export  const promos = [
     {
         id:1,
