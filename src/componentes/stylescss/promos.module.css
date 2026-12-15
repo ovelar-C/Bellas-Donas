@@ -211,10 +211,44 @@
 }
 
 @media (max-width: 600px) {
-    .grid {
-        grid-template-columns: 1fr;
+
+    .productos {
+        margin-top: 1rem;
     }
-    .precio span{
-       margin-bottom: 0rem;
+
+    .encabezado {
+        padding: 0 15px;
+    }
+
+    .encabezado span {
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1rem;
+        gap: 20px;
+    }
+
+    .contenido {
+        padding: 18px;
+    }
+
+    .detalles {
+        gap: 12px;
+    }
+
+    .detalles select {
+        width: 100%;
+        max-width: 150px;
+        font-size: 0.9rem;
+        padding: 10px 5px;
+    }
+
+    .modal {
+        width: 95%;
+        max-height: 85vh;
+        padding: 15px;
     }
 }

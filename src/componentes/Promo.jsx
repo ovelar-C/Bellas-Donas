@@ -9,6 +9,12 @@ export default function Promo() {
    const [modos, setModos] = useState({});
    const [presentaciones, setPresentaciones] = useState({});
 
+   function calcularPrecio(promo, presentacion) {
+      return (
+         promo.promocion.precio +
+         (presentacion !== promo.promocion.presentaciones[0] ? 8000 : 0)
+      );
+   }
    function handleModo(e, id) {
       setModos((prev) => ({
          ...prev,
@@ -22,10 +28,11 @@ export default function Promo() {
       }));
    }
    function handlePedido(promo) {
-      const cantidad = promo.promocion.cantidad;
-      const precio = promo.promocion.precio;
+      const presentacion =
+         presentaciones[promo.id] ?? promo.promocion.presentaciones[0];
 
-      const presentacion = presentaciones[promo.id] ?? promo.promocion.presentaciones[0];
+      const cantidad = promo.promocion.cantidad;
+      const precio = calcularPrecio(promo, presentacion);
 
       const tipo = modos[promo.id] ?? promo.tipos?.[0] ?? null;
 
@@ -68,9 +75,11 @@ export default function Promo() {
                                  <span>Precio</span>
                                  <strong>
                                     $
-                                    {promo.promocion.precio.toLocaleString(
-                                       "es-AR",
-                                    )}
+                                    {calcularPrecio(
+                                       promo,
+                                       presentaciones[promo.id] ??
+                                          promo.promocion.presentaciones[0],
+                                    ).toLocaleString("es-AR")}
                                  </strong>
                               </div>
 
@@ -89,11 +98,13 @@ export default function Promo() {
                                        handlePresentacion(e, promo.id)
                                     }
                                  >
-                                    {promo.promocion.presentaciones.map((opcion) => (
-                                       <option key={opcion} value={opcion}>
-                                          {opcion}
-                                       </option>
-                                    ))}
+                                    {promo.promocion.presentaciones.map(
+                                       (opcion) => (
+                                          <option key={opcion} value={opcion}>
+                                             {opcion}
+                                          </option>
+                                       ),
+                                    )}
                                  </select>
                               </div>
                               {/* TIPO DE CHOCOLATE */}
