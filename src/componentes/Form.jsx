@@ -27,7 +27,6 @@ export default function Form({ opcion }) {
         *Presentacion:* ${opcion.presentacion}
         *Temática:* ${values.tematica}
         *Con decoración:* ${values.decoracion ? "Sí" : "No"}
-        *Tipo:* ${opcion.tipo }
         `;
        handleWSP(texto);
         console.log(values);
