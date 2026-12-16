@@ -29,7 +29,7 @@ export default function Promo() {
    }
    function handlePedido(promo) {
       const presentacion =
-         presentaciones[promo.id] ?? promo.promocion.presentaciones[0];
+      presentaciones[promo.id] ?? promo.promocion.presentaciones[0];
 
       const cantidad = promo.promocion.cantidad;
       const precio = calcularPrecio(promo, presentacion);

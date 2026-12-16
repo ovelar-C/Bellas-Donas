@@ -8,6 +8,9 @@ import Promo from "./componentes/Promo";
 import Presentacion from "./componentes/Presentaciones";
 import Footer from "./componentes/Footer";
 
+//separar en componentes
+// agregar router
+// y context,creo
 function App() {
    return (
       <>
