@@ -1,0 +1,15 @@
+BEGIN;
+ALTER TABLE publico.dona
+ADD COLUMN activo BOOLEAN DEFAULT TRUE;
+ALTER TABLE publico.configuracion
+ADD COLUMN activo BOOLEAN DEFAULT TRUE;
+ALTER TABLE publico.promocion
+ADD COLUMN fecha_inicio DATE,
+ADD COLUMN fecha_fin DATE,
+ADD COLUMN activo BOOLEAN DEFAULT TRUE;
+ALTER TABLE publico.presentacion
+ADD COLUMN precio NUMERIC(10,2),
+ADD COLUMN activo BOOLEAN DEFAULT TRUE;
+ALTER TABLE publico.ventas
+ADD COLUMN telefono_cliente VARCHAR(20);
+COMMIT;

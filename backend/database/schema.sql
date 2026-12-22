@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict sBSPvUwgBuODBVQU4Vt9TPwDvu2lxJLeoUbfp07qTEB86chQEtzNTNjAQ6beEcp
+\restrict bhVNwnpIa8Pb6flu9VBcPe5zl2dAFhcF9ye35mxOdf2l4ukoQng29wJc7wJt2SH
 
 -- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 -- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
@@ -39,6 +39,7 @@ CREATE TABLE publico.configuracion (
     modalidad_id integer NOT NULL,
     cantidad integer NOT NULL,
     precio numeric(12,2) NOT NULL,
+    activo boolean DEFAULT true,
     CONSTRAINT chk_configuracion_cantidad CHECK ((cantidad > 0)),
     CONSTRAINT chk_configuracion_precio CHECK ((precio > (0)::numeric))
 );
@@ -59,13 +60,45 @@ ALTER TABLE publico.configuracion ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTI
 
 
 --
--- Name: donas; Type: TABLE; Schema: publico; Owner: -
+-- Name: venta_detalle; Type: TABLE; Schema: publico; Owner: -
 --
 
-CREATE TABLE publico.donas (
+CREATE TABLE publico.venta_detalle (
+    id integer NOT NULL,
+    venta_id integer NOT NULL,
+    configuracion_id integer NOT NULL,
+    cantidad integer NOT NULL,
+    presentacion_id integer,
+    promocion_detalle_id integer,
+    precio_unitario numeric(10,2),
+    subtotal numeric(10,2),
+    CONSTRAINT chk_detalle_cantidad CHECK ((cantidad > 0))
+);
+
+
+--
+-- Name: detalle_ventas_id_seq; Type: SEQUENCE; Schema: publico; Owner: -
+--
+
+ALTER TABLE publico.venta_detalle ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME publico.detalle_ventas_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: dona; Type: TABLE; Schema: publico; Owner: -
+--
+
+CREATE TABLE publico.dona (
     id integer NOT NULL,
     nombre character varying(150) NOT NULL,
-    tipo_id integer NOT NULL
+    tipo_id integer NOT NULL,
+    activo boolean DEFAULT true
 );
 
 
@@ -73,7 +106,7 @@ CREATE TABLE publico.donas (
 -- Name: donas_id_seq; Type: SEQUENCE; Schema: publico; Owner: -
 --
 
-ALTER TABLE publico.donas ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+ALTER TABLE publico.dona ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
     SEQUENCE NAME publico.donas_id_seq
     START WITH 1
     INCREMENT BY 1
@@ -84,21 +117,21 @@ ALTER TABLE publico.donas ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
 
 
 --
--- Name: modalidad; Type: TABLE; Schema: publico; Owner: -
+-- Name: estado_venta; Type: TABLE; Schema: publico; Owner: -
 --
 
-CREATE TABLE publico.modalidad (
+CREATE TABLE publico.estado_venta (
     id integer NOT NULL,
-    nombre character varying(150) NOT NULL
+    nombre character varying(50) NOT NULL
 );
 
 
 --
--- Name: modalidad_id_seq; Type: SEQUENCE; Schema: publico; Owner: -
+-- Name: estados_ventas_id_seq; Type: SEQUENCE; Schema: publico; Owner: -
 --
 
-ALTER TABLE publico.modalidad ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
-    SEQUENCE NAME publico.modalidad_id_seq
+ALTER TABLE publico.estado_venta ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME publico.estados_ventas_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -108,12 +141,14 @@ ALTER TABLE publico.modalidad ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
 
 
 --
--- Name: presentaciones; Type: TABLE; Schema: publico; Owner: -
+-- Name: presentacion; Type: TABLE; Schema: publico; Owner: -
 --
 
-CREATE TABLE publico.presentaciones (
+CREATE TABLE publico.presentacion (
     id integer NOT NULL,
-    nombre character varying(150) NOT NULL
+    nombre character varying(150) NOT NULL,
+    precio numeric(10,2),
+    activo boolean DEFAULT true
 );
 
 
@@ -121,7 +156,7 @@ CREATE TABLE publico.presentaciones (
 -- Name: presentaciones_id_seq; Type: SEQUENCE; Schema: publico; Owner: -
 --
 
-ALTER TABLE publico.presentaciones ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+ALTER TABLE publico.presentacion ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
     SEQUENCE NAME publico.presentaciones_id_seq
     START WITH 1
     INCREMENT BY 1
@@ -132,24 +167,60 @@ ALTER TABLE publico.presentaciones ALTER COLUMN id ADD GENERATED ALWAYS AS IDENT
 
 
 --
--- Name: promociones; Type: TABLE; Schema: publico; Owner: -
+-- Name: promocion; Type: TABLE; Schema: publico; Owner: -
 --
 
-CREATE TABLE publico.promociones (
+CREATE TABLE publico.promocion (
     id integer NOT NULL,
     nombre character varying(150) NOT NULL,
     tematica character varying(150),
     presentacion_id integer NOT NULL,
     precio numeric(12,2) NOT NULL,
+    fecha_inicio date,
+    fecha_fin date,
+    activo boolean DEFAULT true,
     CONSTRAINT chk_promociones_precio CHECK ((precio > (0)::numeric))
 );
+
+
+--
+-- Name: promocion_detalle; Type: TABLE; Schema: publico; Owner: -
+--
+
+CREATE TABLE publico.promocion_detalle (
+    id integer NOT NULL,
+    promocion_id integer NOT NULL,
+    configuracion_id integer NOT NULL,
+    presentacion_id integer NOT NULL,
+    precio_promocional numeric(10,2) NOT NULL
+);
+
+
+--
+-- Name: promocion_detalle_id_seq; Type: SEQUENCE; Schema: publico; Owner: -
+--
+
+CREATE SEQUENCE publico.promocion_detalle_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: promocion_detalle_id_seq; Type: SEQUENCE OWNED BY; Schema: publico; Owner: -
+--
+
+ALTER SEQUENCE publico.promocion_detalle_id_seq OWNED BY publico.promocion_detalle.id;
 
 
 --
 -- Name: promociones_id_seq; Type: SEQUENCE; Schema: publico; Owner: -
 --
 
-ALTER TABLE publico.promociones ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+ALTER TABLE publico.promocion ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
     SEQUENCE NAME publico.promociones_id_seq
     START WITH 1
     INCREMENT BY 1
@@ -160,34 +231,10 @@ ALTER TABLE publico.promociones ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY
 
 
 --
--- Name: tipo; Type: TABLE; Schema: publico; Owner: -
+-- Name: usuario; Type: TABLE; Schema: publico; Owner: -
 --
 
-CREATE TABLE publico.tipo (
-    id integer NOT NULL,
-    nombre character varying(150) NOT NULL
-);
-
-
---
--- Name: tipo_id_seq; Type: SEQUENCE; Schema: publico; Owner: -
---
-
-ALTER TABLE publico.tipo ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
-    SEQUENCE NAME publico.tipo_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1
-);
-
-
---
--- Name: usuarios; Type: TABLE; Schema: publico; Owner: -
---
-
-CREATE TABLE publico.usuarios (
+CREATE TABLE publico.usuario (
     id integer NOT NULL,
     nombre character varying(100) NOT NULL,
     email character varying(150) NOT NULL,
@@ -199,7 +246,7 @@ CREATE TABLE publico.usuarios (
 -- Name: usuarios_id_seq; Type: SEQUENCE; Schema: publico; Owner: -
 --
 
-ALTER TABLE publico.usuarios ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+ALTER TABLE publico.usuario ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
     SEQUENCE NAME publico.usuarios_id_seq
     START WITH 1
     INCREMENT BY 1
@@ -207,6 +254,41 @@ ALTER TABLE publico.usuarios ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
     NO MAXVALUE
     CACHE 1
 );
+
+
+--
+-- Name: ventas; Type: TABLE; Schema: publico; Owner: -
+--
+
+CREATE TABLE publico.ventas (
+    id integer NOT NULL,
+    estado_venta_id integer NOT NULL,
+    fecha timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    total numeric(12,2) NOT NULL,
+    telefono_cliente character varying(20),
+    CONSTRAINT chk_ventas_total CHECK ((total >= (0)::numeric))
+);
+
+
+--
+-- Name: ventas_id_seq; Type: SEQUENCE; Schema: publico; Owner: -
+--
+
+ALTER TABLE publico.ventas ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME publico.ventas_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: promocion_detalle id; Type: DEFAULT; Schema: publico; Owner: -
+--
+
+ALTER TABLE ONLY publico.promocion_detalle ALTER COLUMN id SET DEFAULT nextval('publico.promocion_detalle_id_seq'::regclass);
 
 
 --
@@ -218,75 +300,75 @@ ALTER TABLE ONLY publico.configuracion
 
 
 --
--- Name: donas donas_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
+-- Name: venta_detalle detalle_ventas_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
 --
 
-ALTER TABLE ONLY publico.donas
+ALTER TABLE ONLY publico.venta_detalle
+    ADD CONSTRAINT detalle_ventas_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: dona donas_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
+--
+
+ALTER TABLE ONLY publico.dona
     ADD CONSTRAINT donas_pkey PRIMARY KEY (id);
 
 
 --
--- Name: modalidad modalidad_nombre_key; Type: CONSTRAINT; Schema: publico; Owner: -
+-- Name: estado_venta estados_ventas_nombre_key; Type: CONSTRAINT; Schema: publico; Owner: -
 --
 
-ALTER TABLE ONLY publico.modalidad
-    ADD CONSTRAINT modalidad_nombre_key UNIQUE (nombre);
-
-
---
--- Name: modalidad modalidad_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
---
-
-ALTER TABLE ONLY publico.modalidad
-    ADD CONSTRAINT modalidad_pkey PRIMARY KEY (id);
+ALTER TABLE ONLY publico.estado_venta
+    ADD CONSTRAINT estados_ventas_nombre_key UNIQUE (nombre);
 
 
 --
--- Name: presentaciones presentaciones_nombre_key; Type: CONSTRAINT; Schema: publico; Owner: -
+-- Name: estado_venta estados_ventas_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
 --
 
-ALTER TABLE ONLY publico.presentaciones
+ALTER TABLE ONLY publico.estado_venta
+    ADD CONSTRAINT estados_ventas_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: presentacion presentaciones_nombre_key; Type: CONSTRAINT; Schema: publico; Owner: -
+--
+
+ALTER TABLE ONLY publico.presentacion
     ADD CONSTRAINT presentaciones_nombre_key UNIQUE (nombre);
 
 
 --
--- Name: presentaciones presentaciones_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
+-- Name: presentacion presentaciones_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
 --
 
-ALTER TABLE ONLY publico.presentaciones
+ALTER TABLE ONLY publico.presentacion
     ADD CONSTRAINT presentaciones_pkey PRIMARY KEY (id);
 
 
 --
--- Name: promociones promociones_nombre_key; Type: CONSTRAINT; Schema: publico; Owner: -
+-- Name: promocion_detalle promocion_detalle_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
 --
 
-ALTER TABLE ONLY publico.promociones
+ALTER TABLE ONLY publico.promocion_detalle
+    ADD CONSTRAINT promocion_detalle_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: promocion promociones_nombre_key; Type: CONSTRAINT; Schema: publico; Owner: -
+--
+
+ALTER TABLE ONLY publico.promocion
     ADD CONSTRAINT promociones_nombre_key UNIQUE (nombre);
 
 
 --
--- Name: promociones promociones_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
+-- Name: promocion promociones_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
 --
 
-ALTER TABLE ONLY publico.promociones
+ALTER TABLE ONLY publico.promocion
     ADD CONSTRAINT promociones_pkey PRIMARY KEY (id);
-
-
---
--- Name: tipo tipo_nombre_key; Type: CONSTRAINT; Schema: publico; Owner: -
---
-
-ALTER TABLE ONLY publico.tipo
-    ADD CONSTRAINT tipo_nombre_key UNIQUE (nombre);
-
-
---
--- Name: tipo tipo_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
---
-
-ALTER TABLE ONLY publico.tipo
-    ADD CONSTRAINT tipo_pkey PRIMARY KEY (id);
 
 
 --
@@ -298,19 +380,27 @@ ALTER TABLE ONLY publico.configuracion
 
 
 --
--- Name: usuarios usuarios_email_key; Type: CONSTRAINT; Schema: publico; Owner: -
+-- Name: usuario usuarios_email_key; Type: CONSTRAINT; Schema: publico; Owner: -
 --
 
-ALTER TABLE ONLY publico.usuarios
+ALTER TABLE ONLY publico.usuario
     ADD CONSTRAINT usuarios_email_key UNIQUE (email);
 
 
 --
--- Name: usuarios usuarios_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
+-- Name: usuario usuarios_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
 --
 
-ALTER TABLE ONLY publico.usuarios
+ALTER TABLE ONLY publico.usuario
     ADD CONSTRAINT usuarios_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: ventas ventas_pkey; Type: CONSTRAINT; Schema: publico; Owner: -
+--
+
+ALTER TABLE ONLY publico.ventas
+    ADD CONSTRAINT ventas_pkey PRIMARY KEY (id);
 
 
 --
@@ -318,36 +408,68 @@ ALTER TABLE ONLY publico.usuarios
 --
 
 ALTER TABLE ONLY publico.configuracion
-    ADD CONSTRAINT fk_configuracion_dona FOREIGN KEY (dona_id) REFERENCES publico.donas(id);
+    ADD CONSTRAINT fk_configuracion_dona FOREIGN KEY (dona_id) REFERENCES publico.dona(id);
 
 
 --
--- Name: configuracion fk_configuracion_modalidad; Type: FK CONSTRAINT; Schema: publico; Owner: -
+-- Name: venta_detalle fk_detalle_configuracion; Type: FK CONSTRAINT; Schema: publico; Owner: -
 --
 
-ALTER TABLE ONLY publico.configuracion
-    ADD CONSTRAINT fk_configuracion_modalidad FOREIGN KEY (modalidad_id) REFERENCES publico.modalidad(id);
-
-
---
--- Name: donas fk_donas_tipo; Type: FK CONSTRAINT; Schema: publico; Owner: -
---
-
-ALTER TABLE ONLY publico.donas
-    ADD CONSTRAINT fk_donas_tipo FOREIGN KEY (tipo_id) REFERENCES publico.tipo(id);
+ALTER TABLE ONLY publico.venta_detalle
+    ADD CONSTRAINT fk_detalle_configuracion FOREIGN KEY (configuracion_id) REFERENCES publico.configuracion(id);
 
 
 --
--- Name: promociones fk_promociones_presentacion; Type: FK CONSTRAINT; Schema: publico; Owner: -
+-- Name: venta_detalle fk_detalle_ventas; Type: FK CONSTRAINT; Schema: publico; Owner: -
 --
 
-ALTER TABLE ONLY publico.promociones
-    ADD CONSTRAINT fk_promociones_presentacion FOREIGN KEY (presentacion_id) REFERENCES publico.presentaciones(id);
+ALTER TABLE ONLY publico.venta_detalle
+    ADD CONSTRAINT fk_detalle_ventas FOREIGN KEY (venta_id) REFERENCES publico.ventas(id);
+
+
+--
+-- Name: promocion_detalle fk_promocion_detalle_configuracion; Type: FK CONSTRAINT; Schema: publico; Owner: -
+--
+
+ALTER TABLE ONLY publico.promocion_detalle
+    ADD CONSTRAINT fk_promocion_detalle_configuracion FOREIGN KEY (configuracion_id) REFERENCES publico.configuracion(id);
+
+
+--
+-- Name: promocion_detalle fk_promocion_detalle_presentacion; Type: FK CONSTRAINT; Schema: publico; Owner: -
+--
+
+ALTER TABLE ONLY publico.promocion_detalle
+    ADD CONSTRAINT fk_promocion_detalle_presentacion FOREIGN KEY (presentacion_id) REFERENCES publico.presentacion(id);
+
+
+--
+-- Name: promocion_detalle fk_promocion_detalle_promocion; Type: FK CONSTRAINT; Schema: publico; Owner: -
+--
+
+ALTER TABLE ONLY publico.promocion_detalle
+    ADD CONSTRAINT fk_promocion_detalle_promocion FOREIGN KEY (promocion_id) REFERENCES publico.promocion(id);
+
+
+--
+-- Name: promocion fk_promociones_presentacion; Type: FK CONSTRAINT; Schema: publico; Owner: -
+--
+
+ALTER TABLE ONLY publico.promocion
+    ADD CONSTRAINT fk_promociones_presentacion FOREIGN KEY (presentacion_id) REFERENCES publico.presentacion(id);
+
+
+--
+-- Name: ventas fk_ventas_estado; Type: FK CONSTRAINT; Schema: publico; Owner: -
+--
+
+ALTER TABLE ONLY publico.ventas
+    ADD CONSTRAINT fk_ventas_estado FOREIGN KEY (estado_venta_id) REFERENCES publico.estado_venta(id);
 
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict sBSPvUwgBuODBVQU4Vt9TPwDvu2lxJLeoUbfp07qTEB86chQEtzNTNjAQ6beEcp
+\unrestrict bhVNwnpIa8Pb6flu9VBcPe5zl2dAFhcF9ye35mxOdf2l4ukoQng29wJc7wJt2SH
 
