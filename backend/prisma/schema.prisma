@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["publico"]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model configuracion {
+  id                Int                 @id @default(autoincrement())
+  dona_id           Int
+  cantidad          Int
+  precio            Decimal             @db.Decimal(12, 2)
+  activo            Boolean?            @default(true)
+  dona              dona                @relation(fields: [dona_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_configuracion_dona")
+  promocion_detalle promocion_detalle[]
+  venta_detalle     venta_detalle[]
+
+  @@unique([dona_id, cantidad], map: "uq_configuracion")
+  @@schema("publico")
+}
+
+model dona {
+  id            Int             @id(map: "donas_pkey") @default(autoincrement())
+  nombre        String          @db.VarChar(150)
+  activo        Boolean?        @default(true)
+  configuracion configuracion[]
+
+  @@schema("publico")
+}
+
+model estado_venta {
+  id     Int      @id(map: "estados_ventas_pkey") @default(autoincrement())
+  nombre String   @unique(map: "estados_ventas_nombre_key") @db.VarChar(50)
+  ventas ventas[]
+
+  @@schema("publico")
+}
+
+model presentacion {
+  id                Int                 @id(map: "presentaciones_pkey") @default(autoincrement())
+  nombre            String              @unique(map: "presentaciones_nombre_key") @db.VarChar(150)
+  precio            Decimal?            @db.Decimal(10, 2)
+  activo            Boolean?            @default(true)
+  promocion         promocion[]
+  promocion_detalle promocion_detalle[]
+
+  @@schema("publico")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model promocion {
+  id                Int                 @id(map: "promociones_pkey") @default(autoincrement())
+  nombre            String              @unique(map: "promociones_nombre_key") @db.VarChar(150)
+  tematica          String?             @db.VarChar(150)
+  presentacion_id   Int
+  precio            Decimal             @db.Decimal(12, 2)
+  fecha_inicio      DateTime?           @db.Date
+  fecha_fin         DateTime?           @db.Date
+  activo            Boolean?            @default(true)
+  presentacion      presentacion        @relation(fields: [presentacion_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_promociones_presentacion")
+  promocion_detalle promocion_detalle[]
+
+  @@schema("publico")
+}
+
+model promocion_detalle {
+  id                 Int           @id @default(autoincrement())
+  promocion_id       Int
+  configuracion_id   Int
+  presentacion_id    Int
+  precio_promocional Decimal       @db.Decimal(10, 2)
+  configuracion      configuracion @relation(fields: [configuracion_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_promocion_detalle_configuracion")
+  presentacion       presentacion  @relation(fields: [presentacion_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_promocion_detalle_presentacion")
+  promocion          promocion     @relation(fields: [promocion_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_promocion_detalle_promocion")
+
+  @@schema("publico")
+}
+
+model usuario {
+  id            Int    @id(map: "usuarios_pkey") @default(autoincrement())
+  nombre        String @db.VarChar(100)
+  email         String @unique(map: "usuarios_email_key") @db.VarChar(150)
+  password_hash String @db.VarChar(255)
+
+  @@schema("publico")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model venta_detalle {
+  id                   Int           @id(map: "detalle_ventas_pkey") @default(autoincrement())
+  venta_id             Int
+  configuracion_id     Int
+  cantidad             Int
+  presentacion_id      Int?
+  promocion_detalle_id Int?
+  precio_unitario      Decimal?      @db.Decimal(10, 2)
+  subtotal             Decimal?      @db.Decimal(10, 2)
+  configuracion        configuracion @relation(fields: [configuracion_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_detalle_configuracion")
+  ventas               ventas        @relation(fields: [venta_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_detalle_ventas")
+
+  @@schema("publico")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model ventas {
+  id               Int             @id @default(autoincrement())
+  estado_venta_id  Int
+  fecha            DateTime        @default(now()) @db.Timestamp(6)
+  total            Decimal         @db.Decimal(12, 2)
+  telefono_cliente String?         @db.VarChar(20)
+  venta_detalle    venta_detalle[]
+  estado_venta     estado_venta    @relation(fields: [estado_venta_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_ventas_estado")
+
+  @@schema("publico")
+}

@@ -2,10 +2,10 @@
 -- PostgreSQL database dump
 --
 
-\restrict bhVNwnpIa8Pb6flu9VBcPe5zl2dAFhcF9ye35mxOdf2l4ukoQng29wJc7wJt2SH
+\restrict NtVV0azhsM77oniWfcRdx4kYAVRCJZdm5ifmIBfmbLB8B9IZTLkWCe9ry8lmxb5
 
--- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
--- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+-- Dumped from database version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+-- Dumped by pg_dump version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -36,7 +36,6 @@ SET default_table_access_method = heap;
 CREATE TABLE publico.configuracion (
     id integer NOT NULL,
     dona_id integer NOT NULL,
-    modalidad_id integer NOT NULL,
     cantidad integer NOT NULL,
     precio numeric(12,2) NOT NULL,
     activo boolean DEFAULT true,
@@ -97,7 +96,6 @@ ALTER TABLE publico.venta_detalle ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTI
 CREATE TABLE publico.dona (
     id integer NOT NULL,
     nombre character varying(150) NOT NULL,
-    tipo_id integer NOT NULL,
     activo boolean DEFAULT true
 );
 
@@ -376,7 +374,7 @@ ALTER TABLE ONLY publico.promocion
 --
 
 ALTER TABLE ONLY publico.configuracion
-    ADD CONSTRAINT uq_configuracion UNIQUE (dona_id, modalidad_id, cantidad);
+    ADD CONSTRAINT uq_configuracion UNIQUE (dona_id, cantidad);
 
 
 --
@@ -471,5 +469,5 @@ ALTER TABLE ONLY publico.ventas
 -- PostgreSQL database dump complete
 --
 
-\unrestrict bhVNwnpIa8Pb6flu9VBcPe5zl2dAFhcF9ye35mxOdf2l4ukoQng29wJc7wJt2SH
+\unrestrict NtVV0azhsM77oniWfcRdx4kYAVRCJZdm5ifmIBfmbLB8B9IZTLkWCe9ry8lmxb5
 

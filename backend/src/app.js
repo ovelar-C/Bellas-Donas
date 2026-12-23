@@ -1,0 +1,19 @@
+//configuramos exprees middlewares y las rutas
+import express from 'express';
+import cors from 'cors';
+
+const app = express();
+
+//middlewares
+app.use(cors());
+app.use(express.json());
+
+//rutass
+import routerDonas from './routes/donas.routes.js';
+import routerVentas from './routes/ventas.routes.js';
+
+
+app.use('/api/donas', routerDonas);
+app.use('/api/ventas', routerVentas);
+
+export default app;
