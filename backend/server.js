@@ -1,9 +1,9 @@
 //iniciamios el servidor y escuchamos las conexiones
 import 'dotenv/config';
 
-import './config/database.js';
+import './src/config/database.js';
 
-import app from './app.js';
+import app from './src/app.js';
 
 const PORT = process.env.PORT || 3000;
 
