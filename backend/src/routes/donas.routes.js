@@ -1,9 +1,12 @@
-//definimos los endopoints
-import express from 'express';
-const router = express.Router();
+//definimos los endopoints HTTP
+//import express from 'express';
+import { Router } from 'express';
 import donasController from '../controllers/donasController.js';
 
-router.get('/', donasController.getAllDonas);
+const router = Router();
+router.get('/', (req, res, next) =>
+   donasController.obtenerTodos(req, res, next)
+)
 
 export default router;
 

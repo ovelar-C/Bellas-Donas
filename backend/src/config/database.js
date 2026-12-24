@@ -3,15 +3,29 @@ import 'dotenv/config';
 
 import { PrismaClient } from '../generated/prisma/client.ts';
 import { PrismaPg } from '@prisma/adapter-pg';
-//adaptador a postgresql
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL, });
-//instancia de Prisma
-const prisma = new PrismaClient({
-   adapter,
-});
 
-export default prisma;
+class Database {
+   constructor() {
+      this.adapter = new PrismaPg({
+         connectionString: process.env.DATABASE_URL,
+      });
+      this.prisma = new PrismaClient({
+         adapter: this.adapter,
+      });
+   }
 
+   async connect() {
+      await this.prisma.$connect();
+      console.log("PostgreSQL conectado correctamente");
+   }
+   async disconnect() {
+      await this.prisma.$disconnect();
+      console.log("PostgreSQL desconectado");
+   }
+}
+
+const database = new Database();
+export default database;
 /*
 const { Pool } = pg;
 const pool = new Pool({

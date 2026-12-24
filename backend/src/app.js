@@ -10,10 +10,10 @@ app.use(express.json());
 
 //rutass
 import routerDonas from './routes/donas.routes.js';
-import routerVentas from './routes/ventas.routes.js';
+//import routerVentas from './routes/ventas.routes.js';
 
 
 app.use('/api/donas', routerDonas);
-app.use('/api/ventas', routerVentas);
+//app.use('/api/ventas', routerVentas);
 
 export default app;
