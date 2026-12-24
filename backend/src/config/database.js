@@ -15,8 +15,13 @@ class Database {
    }
 
    async connect() {
-      await this.prisma.$connect();
-      console.log("PostgreSQL conectado correctamente");
+      try {
+         await this.prisma.$queryRaw`SELECT 1`;
+         console.log("PostgreSQL conectado correctamente");
+      } catch (error) {
+         console.log('Error al conectar con PostgreSQL', error);
+         throw error;
+      }
    }
    async disconnect() {
       await this.prisma.$disconnect();
