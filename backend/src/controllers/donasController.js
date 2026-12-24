@@ -13,7 +13,6 @@ class DonasController{
          next(error);
       }
    }
-
 }
 
 export default new DonasController();
