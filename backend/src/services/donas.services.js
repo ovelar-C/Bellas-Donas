@@ -6,7 +6,17 @@ class DonaService {
       this.prisma = database.prisma;
    }
    async getAll() {
-      return await this.prisma.dona.findMany();
+      try {
+         const dato = await this.prisma.dona.findMany();
+         if (!dato) {
+            return false;
+         }
+         return dato;
+      } catch(error) {
+         console.log("error", error);
+      }
+      throw error;
+      //return await this.prisma.dona.findMany();
    }
 }
 
