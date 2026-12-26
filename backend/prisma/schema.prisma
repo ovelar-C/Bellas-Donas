@@ -101,6 +101,7 @@ model venta_detalle {
   subtotal             Decimal?      @db.Decimal(10, 2)
   configuracion        configuracion @relation(fields: [configuracion_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_detalle_configuracion")
   ventas               ventas        @relation(fields: [venta_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_detalle_ventas")
+  tematica_elegida String?           @db.VarChar(150)
 
   @@schema("publico")
 }

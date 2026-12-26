@@ -25,6 +25,14 @@ class DonaService {
          }
       });
    }
+
+   async obtenerId(id) {
+      return await this.prisma.dona.findUnique({
+         where: {
+            id: Number(id)
+         }
+      })
+   }
 }
 
 export default new DonaService();
