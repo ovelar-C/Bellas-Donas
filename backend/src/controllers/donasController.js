@@ -1,4 +1,5 @@
 //Gestionamos los req y res
+import donasServices from "../services/donas.services.js";
 import donasService from "../services/donas.services.js";
 
 class DonasController{
@@ -42,6 +43,28 @@ class DonasController{
          next(error);
       }
    }
+
+   async editarDona(req, res, next) {
+      try {
+         const id = req.params.id;
+         const datos = req.body;
+
+         const resultado = await donasServices.editarDona(id,datos);
+         if (!resultado) {
+            return res.status(400).json({
+               success: false,
+               mensaje: "Error al editar la dona"
+            });
+         }
+         return res.status(200).json({
+            success: true,
+            data: resultado
+         });
+      } catch (error) {
+         next(error);
+      }
+   }
+
 }
 
 export default new DonasController();

@@ -2,7 +2,7 @@
 //import express from 'express';
 import { Router } from 'express';
 import donasController from '../controllers/donasController.js';
-import { validarCrearDona } from '../middlewares/validate.middleware.js';
+import { validarCrearDona, validarEdicion } from '../middlewares/validate.middleware.js';
 
 const router = Router();
 //consultas
@@ -15,6 +15,9 @@ router.post('/',validarCrearDona, (req, res, next) =>
    donasController.crearDona(req, res, next)
 )
 //Modificacoin
+router.patch('/:id', (req, res, next) =>
+   donasController.editarDona(req, res, next)
+)
 
 //ELiminacion
 

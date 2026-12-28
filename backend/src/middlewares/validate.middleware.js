@@ -1,21 +1,17 @@
 //validamos los datos
-
 //validamos strings
-// tenemos q validar la longitud de los caracterses
+function validarLongitud(dato) {
+   return dato.trim().length > 150;
+}
+
 function validarString(dato) {
    if (!dato || typeof dato !== "string" || !dato.trim()) {
       return false;
    }
    return true;
 }
-function validarNumber(dato) {
-   /*
-   if (!dato || typeof dato !== "number" || dato <= 0) {
-      return false;
-   }
-   return true;
-   */
 
+function validarNumber(dato) {
    //todos las condiciones deber ser true
    // si una es false todo lo es
    return (
@@ -34,12 +30,14 @@ export const validarCrearDona = (req, res, next) => {
          mensaje: "Error al nombrar la dona",
       });
    }
-   if (nombre.trim().length > 150) {
+
+   if (validarLongitud(nombre)) {
       return res.status(400).json({
          success: false,
          mensaje: "El nombre no deberia superar los 150 caracteres",
       });
    }
+
    if (!Array.isArray(configuracion) || configuracion.length === 0) {
       return res.status(400).json({
          success: false,
@@ -63,3 +61,9 @@ export const validarCrearDona = (req, res, next) => {
    }
    next();
 };
+
+export const validarEdicion = (req, res, next) => {
+   const { nombre, configuracion } = req.body;
+
+
+}
