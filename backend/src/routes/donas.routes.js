@@ -15,11 +15,12 @@ router.post('/',validarCrearDona, (req, res, next) =>
    donasController.crearDona(req, res, next)
 )
 //Modificacoin
-router.patch('/:id', (req, res, next) =>
+router.patch('/:id',validarEdicion, (req, res, next) =>
    donasController.editarDona(req, res, next)
 )
 
 //ELiminacion
+
 
 //Consultas por ID
 router.get('/:id', (req, res, next) =>

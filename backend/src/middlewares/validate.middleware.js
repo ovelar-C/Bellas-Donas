@@ -11,14 +11,16 @@ function validarString(dato) {
    return true;
 }
 
+function validarBooleanos(dato) {
+   return (
+      typeof dato === 'boolean'
+   )
+}
+
 function validarNumber(dato) {
    //todos las condiciones deber ser true
    // si una es false todo lo es
-   return (
-      typeof dato === 'number' &&
-      Number.isFinite(dato) &&
-      dato > 0
-   );
+   return typeof dato === "number" && Number.isFinite(dato) && dato > 0;
 }
 
 export const validarCrearDona = (req, res, next) => {
@@ -63,7 +65,24 @@ export const validarCrearDona = (req, res, next) => {
 };
 
 export const validarEdicion = (req, res, next) => {
-   const { nombre, configuracion } = req.body;
+   const { nombre , activo } = req.body;
+   if (!validarString(nombre)) {
+      return res.status(400).json({
+         success: false,
+         mensaje: "Error al editar la dona",
+      });
+   }
 
-
-}
+   if (validarLongitud(nombre)) {
+      return res.status(400).json({
+         success: false,
+         mensaje: "El nombre no deberia superar los 150 caracteres",
+      });
+   }
+   if (!validarBooleanos(activo)) {
+      return res.status(400).json({
+         success: false,
+         mensaje: "El estado debe ser un valor booleano",
+      });
+   }
+};

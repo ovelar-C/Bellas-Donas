@@ -5,6 +5,7 @@ class DonaService {
    constructor() {
       this.prisma = database.prisma;
    }
+   //agregar filtro por activas o desactivadas
    async getAll() {
       return await this.prisma.dona.findMany({
          include: {
@@ -35,51 +36,21 @@ class DonaService {
          where: {
             id: Number(id),
          },
+         include: {
+            configuracion:true,
+         },
       });
    }
 
-   //REHACER
-   // mandar las id correcta para cada configuracion
-   // detectar la id de cada config segun la ID de la dona
+   //(falta validar los datos)
+   // dolo donas(nombre y activo)
+   // las config son en otro endpoint
    async editarDona(id, dataDona) {
-      const data = {};
-         const configuraciones = await this.prisma.configuracion.findMany({
-        where: {
-            dona_id: Number(id)
-        }
-    });
-
-    console.log("CONFIGURACIONES DE LA DONA:", configuraciones);
-
-    console.log("CONFIGURACIONES RECIBIDAS:", dataDona.configuracion);
-
-      // Actualizar nombre de Dona
-      if (dataDona.nombre !== undefined) {
-         data.nombre = dataDona.nombre;
-      }
-
-      // Actualizar configuraciones
-      if (dataDona.configuracion !== undefined) {
-         data.configuracion = {
-            update: dataDona.configuracion.map((item) => {
-               const { id, ...campos } = item;
-
-               return {
-                  where: { id: Number(id) },
-                  data: campos,
-               };
-            }),
-         };
-      }
-
       return await this.prisma.dona.update({
          where: {
             id: Number(id),
          },
-         data,
-         include: {
-            configuracion: true,
-         },
+         data : dataDona
       });
    }
 }
