@@ -1,4 +1,0 @@
-// post
-// patch
-// delete
-// get?

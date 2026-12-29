@@ -4,7 +4,7 @@ import donasServices from "../services/donas.services.js";
 class DonasController{
    async obtenerTodos(req, res, next) {
       try {
-         const datos = await donasService.getAll();
+         const datos = await donasServices.getAll();
          return res.status(200).json({
             success: true,
             data: datos
@@ -16,7 +16,7 @@ class DonasController{
 
    async crearDona(req, res, next) {
       try {
-         const datos = await donasService.crearDona(req.body);
+         const datos = await donasServices.crearDona(req.body);
          return res.status(201).json({
             success: true,
             data: datos
@@ -29,7 +29,7 @@ class DonasController{
    async obtenerId(req, res, next) {
       try {
          const id = req.params.id;
-         const datos = await donasService.obtenerId(id);
+         const datos = await donasServices.obtenerId(id);
          if (!datos) {
             return res.status(404).json({
                mensaje: 'Dona no encontrada'
