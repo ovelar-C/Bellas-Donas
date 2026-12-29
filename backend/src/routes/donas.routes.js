@@ -21,7 +21,6 @@ router.patch('/:id',validarEdicion, (req, res, next) =>
 
 //ELiminacion
 
-
 //Consultas por ID
 router.get('/:id', (req, res, next) =>
    donasController.obtenerId(req, res, next)

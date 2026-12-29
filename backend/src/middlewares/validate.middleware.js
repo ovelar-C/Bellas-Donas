@@ -65,7 +65,11 @@ export const validarCrearDona = (req, res, next) => {
 };
 
 export const validarEdicion = (req, res, next) => {
-   const { nombre , activo } = req.body;
+   const { nombre, activo } = req.body;
+
+   //estamos validando todos los campos como obligaotios
+   // es decir que tenemos que enviar si o si todos los campos
+   // tenemos que validar solo los campos que lleguen
    if (!validarString(nombre)) {
       return res.status(400).json({
          success: false,
@@ -85,4 +89,5 @@ export const validarEdicion = (req, res, next) => {
          mensaje: "El estado debe ser un valor booleano",
       });
    }
+   next();
 };

@@ -6,6 +6,7 @@ class DonaService {
       this.prisma = database.prisma;
    }
    //agregar filtro por activas o desactivadas
+   //Read
    async getAll() {
       return await this.prisma.dona.findMany({
          include: {
@@ -13,6 +14,7 @@ class DonaService {
          }
       });
    }
+   //Create
    async crearDona(dataDona) {
       const { nombre, configuracion } = dataDona;
       return await this.prisma.dona.create({
@@ -41,11 +43,11 @@ class DonaService {
          },
       });
    }
-
-   //(falta validar los datos)
    // dolo donas(nombre y activo)
    // las config son en otro endpoint
+   //Update/delete
    async editarDona(id, dataDona) {
+      console.log(id, dataDona);
       return await this.prisma.dona.update({
          where: {
             id: Number(id),
