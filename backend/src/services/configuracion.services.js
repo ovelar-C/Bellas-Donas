@@ -24,6 +24,42 @@ class ConfiguracionService{
          }
       })
    }
+   async crearConfiguracion(dona_id, data) {
+      const configuraciones = data.configuracion;
+      return await this.prisma.$transaction(
+         configuraciones.map(config =>
+            this.prisma.configuracion.create({
+               data: {
+                  dona_id: Number(dona_id),
+                  precio: config.precio,
+                  cantidad: config.cantidad
+               }
+            })
+         )
+      )
+   }
+   //aplica para el borrado logico
+   async editarConfiguracion(dona_id, data) {
+      const configuraciones = data.configuracion;
+
+      return await this.prisma.$transaction(
+         configuraciones.map(config =>
+            this.prisma.configuracion.update({
+               where: {
+                  id: Number(config.id),
+                  dona_id: Number(dona_id)
+               },
+               data: {
+                  precio: config.precio,
+                  cantidad: config.cantidad,
+                  activo: config.activo
+               }
+            })
+        )
+     )
+   }
+
+
 }
 
 export default new ConfiguracionService;

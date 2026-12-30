@@ -5,8 +5,8 @@ import cors from 'cors';
 const app = express();
 
 //middlewares
-app.use(cors());
 app.use(express.json());
+app.use(cors());
 
 //rutass
 import routerDonas from './routes/donas.routes.js';
