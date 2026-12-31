@@ -1,4 +1,3 @@
-//FALTA VALIDAR LOS DATOS DE CONFIGURACION
 
 import {
    validarBooleanos,

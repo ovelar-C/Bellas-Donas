@@ -9,6 +9,9 @@ class DonaService {
    //Read
    async getAll() {
       return await this.prisma.dona.findMany({
+         where: {
+            activo: true
+         },
          include: {
             configuracion: true,
          }
