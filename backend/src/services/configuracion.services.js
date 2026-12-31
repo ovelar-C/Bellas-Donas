@@ -41,7 +41,6 @@ class ConfiguracionService{
    //aplica para el borrado logico
    async editarConfiguracion(dona_id, data) {
       const configuraciones = data.configuracion;
-
       return await this.prisma.$transaction(
          configuraciones.map(config =>
             this.prisma.configuracion.update({
